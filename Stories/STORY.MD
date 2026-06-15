@@ -1,205 +1,149 @@
-## Visual Reference
-File `axon-ui-final.html` is in the repo root.
-Extract these CSS custom properties for the Tailwind theme:
+I have two reference files in the repo root:
 
-Background:   #07090f (bg), #0c0f1a (bg2), #111520 (bg3)
-Primary:      #6f5fe8 (nexus), #9b87f5 (nexus2)
-Success:      #10b981 (green)
-Warning:      #f59e0b (amber)  
-Error:        #ef4444 (red)
-Info:         #38bdf8 (blue)
-Teal:         #22d3b8
-Text:         #f1f5f9 (t1), #94a3b8 (t2), #64748b (t3)
-Border:       rgba(255,255,255,0.055)
-Font body:    Inter
-Font mono:    JetBrains Mono
-Radius sm:    8px
-Radius md:    12px
-Radius lg:    16px
+1. axon-ui-final.html — complete UI design reference
+   Read this to understand exact visual style:
+   - CSS variables and colour palette
+   - Component patterns (cards, badges, topbar, sidebar)
+   - Screen layouts and spacing
+   - Each screen has the exact HTML structure to follow
 
-Configure these in CSS variables in index.css.
-Sidebar width: 216px. Topbar height: 50px.
-All components use dark theme by default.
-Delete this file from repo root after reading it.
+2. mockData.ts is in src/services/mockData.ts
+   Use this for all data — no real API calls yet.
 
-# Story: React App Scaffold
+Match the design in axon-ui-final.html exactly.  Use the CSS variables already defined in index.css. Do not invent new colours or spacing. Delete both reference files from repo root after reading.
+
+IMPORTANT: No backend available yet. Import all data from 
+src/services/mockData.ts — use mockBlocks, mockPipelines, 
+mockDeliveries, mockDeliverySummaries, mockPagedDeliveries,
+mockHealth, mockMarketplaceAgents as appropriate per screen.
+Use the delay() helper to simulate loading states.
+Do not make real API calls. All hooks should return mock data directly.
+
+# Story: Deliveries List Screen
 
 ## Context
-Repo: axon-ui
-Session 1 complete: Vite + React + TypeScript + shadcn/ui initialised.
-@microsoft/signalr, axios, react-router-dom, @tanstack/react-query installed.
+Sessions 9-10 complete.
+NewDeliveryModal exists in src/components/delivery/NewDeliveryModal.tsx
+useDeliveries hook exists.
+API endpoints for deliveries all working.
 
 ## Objective
-Build the app shell, routing, API client, and SignalR hook.
-No screen content — placeholder pages only.
+Build the Deliveries page with search, filter tabs, sortable table,
+and slide-out detail panel.
 
-## Folder Structure
-src/
-  components/
-    layout/
-      AppShell.tsx       (sidebar + main content wrapper)
-      Sidebar.tsx        (nav items, logo, user area)
-  pages/
-    Dashboard.tsx        (placeholder)
-    Deliveries.tsx       (placeholder)
-    DeliveryLiveView.tsx (placeholder — receives :id param)
-    PipelineCreator.tsx  (placeholder)
-    BuildingBlocks.tsx   (placeholder)
-    About.tsx            (placeholder)
-  services/
-    api.ts               (axios client + all typed API calls)
-  hooks/
-    useSignalR.ts
-    useDeliveries.ts
-  types/
-    index.ts             (TypeScript types for all API responses)
-  App.tsx
-  main.tsx
+## State in Deliveries.tsx
+  search: string (debounced)
+  activeStatus: string ('All' | 'Running' | 'Waiting' | 'Completed' | 'Failed' | 'Cancelled')
+  activePipelineId: string | null
+  page: number
+  selectedDeliveryId: string | null  (drives panel open/close)
 
-## Types (src/types/index.ts)
-Export TypeScript interfaces matching API DTOs:
-  Pipeline, PipelineNode, PipelineEdge, BranchCondition
-  Delivery, DeliveryStep, DeliverySummary, PagedResponse<T>
-  BuildingBlock, BlockPort
-  AgentInput, AgentOutput
-  CreateDeliveryRequest, CreatePipelineRequest, CreateBlockRequest
-  ValidationResult
+## Deliveries Page Layout
+Full height flex row:
+  Left: delivery list (flex:1, overflow auto)
+  Right: slide-out panel (width 340px, shown when selectedDeliveryId set)
+
+## List Side
+
+Top bar:
+  Title "Deliveries", subtitle "Track and manage all pipeline executions"
+  "+ New Delivery" button → opens NewDeliveryModal
+
+Filter row:
+  Search input (placeholder: "Search by ticket ID, title, pipeline…")
+    onChange: debounce 300ms, update search state, reset page to 1
+  Pipeline select dropdown (fetch getPipelines())
   
-Enums as string unions:
-  DeliveryStatus = 'Pending' | 'Running' | 'Paused' | 'Completed' | 'Failed' | 'Cancelled'
-  StepStatus = 'Pending' | 'Running' | 'Completed' | 'Failed' | 'Skipped' | 'AwaitingHuman'
-  AutonomyLevel = 'Guided' | 'Supervised' | 'Autonomous'
-  NodeType = 'Decision' | 'Execution' | 'Knowledge' | 'Control' | 'IO' | 'Utility'
-  BlockType = 'Decision' | 'Execution' | 'Knowledge' | 'Control' | 'IO' | 'Utility'
+Status tabs:
+  All | Running | Waiting | Completed | Failed | Cancelled
+  Each shows count from API total (make separate count request per status or
+  use the pageCount from current results — use whatever is simpler)
+  Active tab: purple underline style
 
-## API Service (src/services/api.ts)
-const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
-  headers: { 'Content-Type': 'application/json' }
-})
-
-Export typed functions:
-  Pipelines:
-    getPipelines(): Promise<Pipeline[]>
-    getPipeline(id: string): Promise<Pipeline>
-    createPipeline(data: CreatePipelineRequest): Promise<Pipeline>
-    updatePipeline(id: string, data: Partial<CreatePipelineRequest>): Promise<Pipeline>
-    deletePipeline(id: string): Promise<void>
-    validatePipeline(id: string): Promise<ValidationResult>
+Table (shadcn Table component):
+  Columns: Delivery, Pipeline, Status, Progress, Started, Duration, Owner, (action)
   
-  Deliveries:
-    getDeliveries(params?: {status?,pipelineId?,search?,page?,pageSize?}): Promise<PagedResponse<DeliverySummary>>
-    getDelivery(id: string): Promise<Delivery>
-    createDelivery(data: CreateDeliveryRequest): Promise<Delivery>
-    approveGate(id: string): Promise<void>
-    rejectGate(id: string): Promise<void>
-    pauseDelivery(id: string): Promise<void>
-    cancelDelivery(id: string): Promise<void>
+  Delivery cell:
+    Top line: ticket ID in font-medium
+    Bottom line: ticket title in text-muted-foreground text-sm
   
-  Building Blocks:
-    getBlocks(params?: {type?,search?,verified?}): Promise<BuildingBlock[]>
-    getBlock(id: string): Promise<BuildingBlock>
-    createBlock(data: CreateBlockRequest): Promise<BuildingBlock>
-    updateBlock(id: string, data: Partial<CreateBlockRequest>): Promise<BuildingBlock>
-    deactivateBlock(id: string): Promise<void>
-
-## SignalR Hook (src/hooks/useSignalR.ts)
-import { HubConnectionBuilder, HubConnection } from '@microsoft/signalr'
-
-interface SignalRCallbacks {
-  onStepStarted?: (event: StepStartedEvent) => void
-  onStepCompleted?: (event: StepCompletedEvent) => void
-  onStepFailed?: (event: StepFailedEvent) => void
-  onGateReached?: (event: GateReachedEvent) => void
-  onDeliveryCompleted?: (event: DeliveryCompletedEvent) => void
-  onDeliveryFailed?: (event: DeliveryFailedEvent) => void
-}
-
-export function useSignalR(deliveryId: string | null, callbacks: SignalRCallbacks) {
-  useEffect:
-    if !deliveryId: return
-    const connection = new HubConnectionBuilder()
-      .withUrl(`${import.meta.env.VITE_API_URL}/hubs/delivery`)
-      .withAutomaticReconnect()
-      .build()
-    
-    Register all event handlers from callbacks
-    connection.start()
-    connection.invoke('JoinDelivery', deliveryId)
-    
-    cleanup: connection.invoke('LeaveDelivery', deliveryId), connection.stop()
+  Status cell: Badge with colour per status
   
-  Dependency array: [deliveryId]
-
-Also export SignalR event types:
-  StepStartedEvent, StepCompletedEvent, StepFailedEvent, 
-  GateReachedEvent, DeliveryCompletedEvent, DeliveryFailedEvent
-
-## Deliveries Hook (src/hooks/useDeliveries.ts)
-import { useQuery, useMutation } from '@tanstack/react-query'
-
-export function useDeliveries(params?) — useQuery calling getDeliveries
-export function useDelivery(id: string) — useQuery calling getDelivery, refetch every 5s if status Running/Paused
-export function useCreateDelivery() — useMutation calling createDelivery
-export function useApproveGate(deliveryId: string) — useMutation calling approveGate
-export function useRejectGate(deliveryId: string) — useMutation calling rejectGate
-
-## App.tsx
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-
-const queryClient = new QueryClient()
-
-<QueryClientProvider client={queryClient}>
-  <BrowserRouter>
-    <AppShell>
-      <Routes>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/deliveries" element={<Deliveries />} />
-        <Route path="/deliveries/:id" element={<DeliveryLiveView />} />
-        <Route path="/pipelines/new" element={<PipelineCreator />} />
-        <Route path="/blocks" element={<BuildingBlocks />} />
-        <Route path="/about" element={<About />} />
-      </Routes>
-    </AppShell>
-  </BrowserRouter>
-</QueryClientProvider>
-
-## AppShell.tsx
-Flex row, full height:
-  <Sidebar /> (fixed width 216px)
-  <main> (flex:1, overflow auto) — children rendered here
-
-## Sidebar.tsx
-Logo area: 
-  Image tag or placeholder — use text "AXON" styled for now
-  (We will replace with real logo image in a later polish step)
-
-Nav items using NavLink from react-router-dom:
-  / → Dashboard (icon: grid)
-  /deliveries → Deliveries (icon: play)
-  /pipelines/new → Pipeline Creator (icon: git-branch)
-  /blocks → Building Blocks (icon: box)
-  /about → About (icon: info)
+  Progress cell:
+    Progress bar (custom — thin colored bar, full width of cell)
+    Percentage text beside it
+    Running: purple bar
+    Completed: green bar
+    Failed: red bar
+    Waiting: amber bar
   
-  Use lucide-react for icons
-  NavLink className: check isActive, apply active styles
+  Started: format as "Today HH:mm" or "Yesterday HH:mm" or date
+  
+  Duration: format seconds as "Xm Xs" or "—" if not started
+  
+  Owner: Avatar circle with initials (use createdBy first two chars)
+  
+  Row click: setSelectedDeliveryId(delivery.id) — toggles panel
+  If row is selected: highlight with subtle background
+  
+  Loading: 5 skeleton rows
 
-User area at bottom:
-  Avatar circle with initials "AK", name, role — hardcoded for now
+Pagination row at bottom:
+  "Showing X-Y of Z deliveries"
+  Page buttons: prev, 1, 2, 3 ... last, next
 
-## Placeholder Pages
-Each page: 
-  <div className="p-6">
-    <h1 className="text-2xl font-bold">{Page Name}</h1>
-    <p className="text-muted-foreground mt-2">Coming in next session.</p>
-  </div>
+## Slide-out Panel (src/components/delivery/DeliveryPanel.tsx)
+Props: deliveryId: string, onClose: () => void
 
-## .env.local (axon-ui root)
-VITE_API_URL=http://localhost:5001
+Fetch: useDelivery(deliveryId)
+
+Header:
+  Ticket ID + status badge
+  Subtitle: "title · pipeline name"
+  X close button
+
+Progress section:
+  "Progress — X of Y stages"
+  Full width progress bar with percentage
+
+Current Stage card:
+  Block type icon (small coloured square with letter)
+  Stage name in bold
+  "Running for Xm Xs" or status text
+
+Tabs: Overview (active) | Timeline | Logs
+Timeline and Logs: just show "Coming soon"
+
+Overview tab content:
+  "Pipeline Flow" label
+  List of all steps:
+    Each step: icon (✓ done, spinning dot running, number pending, 🚦 gate) · name · status
+    Done: green check, "✓ Done" in green
+    Running: animated dot, "Running" in purple
+    Pending: grey number, "Pending" in grey
+    AwaitingHuman: amber gate, "Awaiting approval"
+    Failed: red ✕, "Failed" in red
+
+Divider
+
+Key-value list:
+  Started: formatted datetime
+  Triggered by: createdBy
+  Autonomy: autonomyLevel with colour (green for Autonomous)
+  Repository: repo name or "—"
+  Branch: "feat/{ticketId.toLowerCase()}" or "—"
+  Workspace: workspacePath last segment or "—"
+
+Footer button:
+  "View Full Delivery →" → navigate('/deliveries/' + deliveryId)
+
+## NewDeliveryModal integration
+Import and render NewDeliveryModal at bottom of Deliveries.tsx
+Use useNewDeliveryModal hook
 
 ## Rules
-- Use shadcn/ui components where possible (Button, Badge, etc.)
-- Dark theme: set class="dark" on html element in index.html
-- No hardcoded colours — use Tailwind and CSS variables from shadcn
-- TypeScript strict mode — no 'any' types
+- Debounce search: use setTimeout/clearTimeout in useEffect — no extra library
+- Panel width is fixed — on small screens it overlaps the list (acceptable for MVP)
+- Row selection and panel are in sync: closing panel deselects row
+- Do not refetch deliveries on panel open — use already fetched list for panel trigger,
+  panel fetches its own detailed data via useDelivery(id)

@@ -19,6 +19,7 @@ export interface PipelineEdge {
 export interface PipelineNode {
   id: string
   type: NodeType
+  name: string
   blockId: string
   label: string
   positionX: number
@@ -87,7 +88,7 @@ export interface PagedResponse<T> {
 
 export interface BlockPort {
   name: string
-  type: string
+  type: BlockType
   required: boolean
   description?: string
 }

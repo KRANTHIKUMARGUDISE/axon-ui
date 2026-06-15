@@ -7,7 +7,7 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   return (
-    <div className="flex h-screen overflow-hidden" style={{ background: 'var(--axon-bg)' }}>
+    <div className="dark flex h-screen overflow-hidden" style={{ background: 'var(--axon-bg)' }}>
       <Sidebar />
       <main className="flex-1 overflow-auto min-w-0">
         {children}
