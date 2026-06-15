@@ -70,10 +70,12 @@ export function useSignalR(deliveryId: string | null, callbacks: SignalRCallback
 
     connection.start().then(() => {
       connection.invoke('JoinDelivery', deliveryId)
+    }).catch((e) => {
+      console.warn('[SignalR] connection failed (backend unavailable):', e)
     })
 
     return () => {
-      connection.invoke('LeaveDelivery', deliveryId).finally(() => {
+      connection.invoke('LeaveDelivery', deliveryId).catch(() => {}).finally(() => {
         connection.stop()
       })
     }

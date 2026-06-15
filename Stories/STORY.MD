@@ -1,149 +1,164 @@
-I have two reference files in the repo root:
-
-1. axon-ui-final.html — complete UI design reference
-   Read this to understand exact visual style:
-   - CSS variables and colour palette
-   - Component patterns (cards, badges, topbar, sidebar)
-   - Screen layouts and spacing
-   - Each screen has the exact HTML structure to follow
-
-2. mockData.ts is in src/services/mockData.ts
-   Use this for all data — no real API calls yet.
-
-Match the design in axon-ui-final.html exactly.  Use the CSS variables already defined in index.css. Do not invent new colours or spacing. Delete both reference files from repo root after reading.
-
 IMPORTANT: No backend available yet. Import all data from 
 src/services/mockData.ts — use mockBlocks, mockPipelines, 
 mockDeliveries, mockDeliverySummaries, mockPagedDeliveries,
 mockHealth, mockMarketplaceAgents as appropriate per screen.
 Use the delay() helper to simulate loading states.
 Do not make real API calls. All hooks should return mock data directly.
-
-# Story: Deliveries List Screen
-
-## Context
-Sessions 9-10 complete.
-NewDeliveryModal exists in src/components/delivery/NewDeliveryModal.tsx
-useDeliveries hook exists.
-API endpoints for deliveries all working.
+# Story: Update Block Card and Detail Panel
 
 ## Objective
-Build the Deliveries page with search, filter tabs, sortable table,
-and slide-out detail panel.
+Update BlockCard.tsx and BlockDetailPanel.tsx to show
+contextRequirements, outputSchema, adapterType and syncStatus
+from the BuildingBlock model.
 
-## State in Deliveries.tsx
-  search: string (debounced)
-  activeStatus: string ('All' | 'Running' | 'Waiting' | 'Completed' | 'Failed' | 'Cancelled')
-  activePipelineId: string | null
-  page: number
-  selectedDeliveryId: string | null  (drives panel open/close)
+## Types check
+Ensure BuildingBlock in src/types/index.ts has:
+  contextRequirements: string[]
+  outputSchema: string[]
+  adapterType: 'claude-skill' | 'mock' | 'native' | 'legacy-json'
+  syncStatus: 'Synced' | 'Stale' | 'Unavailable' | 'Missing' | 'Local' | 'NeverSynced'
+  marketplaceSource?: string
+  marketplacePath?: string
+  marketplaceVersion?: string
+  cachedAt?: string
+Add any that are missing.
 
-## Deliveries Page Layout
-Full height flex row:
-  Left: delivery list (flex:1, overflow auto)
-  Right: slide-out panel (width 340px, shown when selectedDeliveryId set)
+---
 
-## List Side
+## COMPONENT 1 — BlockCard.tsx
 
-Top bar:
-  Title "Deliveries", subtitle "Track and manage all pipeline executions"
-  "+ New Delivery" button → opens NewDeliveryModal
+Keep everything existing. Add these only:
 
-Filter row:
-  Search input (placeholder: "Search by ticket ID, title, pipeline…")
-    onChange: debounce 300ms, update search state, reset page to 1
-  Pipeline select dropdown (fetch getPipelines())
-  
-Status tabs:
-  All | Running | Waiting | Completed | Failed | Cancelled
-  Each shows count from API total (make separate count request per status or
-  use the pageCount from current results — use whatever is simpler)
-  Active tab: purple underline style
+### SyncStatus indicator — top right corner
+Small coloured dot + label, absolute positioned
+  Synced:      green dot   "Synced"
+  Stale:       amber dot   "Update available"
+  Unavailable: amber dot   "Cached"
+  Missing:     red dot     "Deleted"
+  Local:       grey dot    "Local"
+  NeverSynced: blue dot    "Never synced"
+Font size: 9px, text in var(--t4)
 
-Table (shadcn Table component):
-  Columns: Delivery, Pipeline, Status, Progress, Started, Duration, Owner, (action)
-  
-  Delivery cell:
-    Top line: ticket ID in font-medium
-    Bottom line: ticket title in text-muted-foreground text-sm
-  
-  Status cell: Badge with colour per status
-  
-  Progress cell:
-    Progress bar (custom — thin colored bar, full width of cell)
-    Percentage text beside it
-    Running: purple bar
-    Completed: green bar
-    Failed: red bar
-    Waiting: amber bar
-  
-  Started: format as "Today HH:mm" or "Yesterday HH:mm" or date
-  
-  Duration: format seconds as "Xm Xs" or "—" if not started
-  
-  Owner: Avatar circle with initials (use createdBy first two chars)
-  
-  Row click: setSelectedDeliveryId(delivery.id) — toggles panel
-  If row is selected: highlight with subtle background
-  
-  Loading: 5 skeleton rows
+### AdapterType badge — in header beside type badge
+Only show for non-default adapters:
+  claude-skill  → nothing (most common, keep card clean)
+  mock          → grey badge "Mock"
+  native        → blue badge "Native"
+  legacy-json   → amber badge "Legacy"
 
-Pagination row at bottom:
-  "Showing X-Y of Z deliveries"
-  Page buttons: prev, 1, 2, 3 ... last, next
+### Context Requirements row — between description and tags
+Only show if contextRequirements.length > 0
+Label: "Needs:" in var(--t4) 9px
+Chips: first 3 items, teal coloured pills (9px text)
+If more than 3: "+N more" chip in grey
+Row: display flex, gap 4px, flex-wrap wrap
 
-## Slide-out Panel (src/components/delivery/DeliveryPanel.tsx)
-Props: deliveryId: string, onClose: () => void
+### Output Schema row — below context row
+Only show if outputSchema.length > 0
+Label: "Returns:" in var(--t4) 9px
+Chips: first 2 items, purple coloured pills (9px text)
+If more than 2: "+N more" chip in grey
 
-Fetch: useDelivery(deliveryId)
+### Footer update
+Add version in mono font left-aligned
+  "v{block.version}"
+Existing run count and verified badge stay on the right
 
-Header:
-  Ticket ID + status badge
-  Subtitle: "title · pipeline name"
-  X close button
+---
 
-Progress section:
-  "Progress — X of Y stages"
-  Full width progress bar with percentage
+## COMPONENT 2 — BlockDetailPanel.tsx
 
-Current Stage card:
-  Block type icon (small coloured square with letter)
-  Stage name in bold
-  "Running for Xm Xs" or status text
+Keep existing tab structure (Details | Used In).
+Update Details tab content:
 
-Tabs: Overview (active) | Timeline | Logs
-Timeline and Logs: just show "Coming soon"
+### Add Marketplace source box
+Show only if block.marketplaceSource exists
+Inset card style (bg3 background, border, border-radius var(--r)):
+  Header row: "Marketplace Source" label (10px uppercase grey)
+  Path: block.marketplacePath in mono font (10px)
+  Footer row:
+    Left:  "Pinned: {marketplaceVersion}"
+    Right: sync age — "Synced {X}h ago" from cachedAt
+           calculate hours ago from cachedAt datetime
 
-Overview tab content:
-  "Pipeline Flow" label
-  List of all steps:
-    Each step: icon (✓ done, spinning dot running, number pending, 🚦 gate) · name · status
-    Done: green check, "✓ Done" in green
-    Running: animated dot, "Running" in purple
-    Pending: grey number, "Pending" in grey
-    AwaitingHuman: amber gate, "Awaiting approval"
-    Failed: red ✕, "Failed" in red
+  Conditional messaging below path:
+    syncStatus == Missing:
+      Red text: "⚠ Deleted from Marketplace — using last cached version"
+    syncStatus == Stale:
+      Amber text: "Update available in Marketplace"
+    syncStatus == Unavailable:
+      Amber text: "Marketplace unreachable — using cached version"
 
-Divider
+### Update key-value section
+Add these rows alongside existing (Version, Created by, Runs):
+  Adapter     adapterType with colour label
+              claude-skill → teal "Claude Skill"
+              mock         → grey "Mock"
+              native       → blue "Native"
+              legacy-json  → amber "Legacy JSON"
+  Executor    block.executorType in mono font
+  Cached at   block.cachedAt formatted "Today HH:mm" or "DD MMM"
+              Only show if cachedAt exists
 
-Key-value list:
-  Started: formatted datetime
-  Triggered by: createdBy
-  Autonomy: autonomyLevel with colour (green for Autonomous)
-  Repository: repo name or "—"
-  Branch: "feat/{ticketId.toLowerCase()}" or "—"
-  Workspace: workspacePath last segment or "—"
+### Add Context Requirements section
+After key-value divider, before Inputs:
+  Label: "Context Requirements" (10px uppercase grey)
+  Helper text: "Delivery context injected before execution"
+               (11px, var(--t3))
+  If contextRequirements.length > 0:
+    Wrap of teal pill chips, one per requirement
+  If empty:
+    Amber text (11px): "None declared — full context will be injected
+                        (higher token cost)"
 
-Footer button:
-  "View Full Delivery →" → navigate('/deliveries/' + deliveryId)
+### Add Output Schema section
+Below Context Requirements:
+  Label: "Output Schema" (10px uppercase grey)
+  Helper text: "Fields returned — enables branch conditions"
+               (11px, var(--t3))
+  If outputSchema.length > 0:
+    Wrap of purple pill chips, one per field
+  If empty:
+    Grey text (11px): "None declared — branch conditions unavailable"
 
-## NewDeliveryModal integration
-Import and render NewDeliveryModal at bottom of Deliveries.tsx
-Use useNewDeliveryModal hook
+### Divider then existing Inputs/Outputs sections (keep as-is)
+
+### Footer button update
+Add sync button between "Add to pipeline" and "Edit":
+  "↺ Sync" button (teal style)
+  Hide if syncStatus == Local
+  On click: console.log("Sync triggered:", block.id)
+            show toast: "Sync triggered (dev mode)"
+  If syncStatus == Missing:
+    Show as disabled, tooltip: "Cannot sync — deleted from Marketplace"
+
+## Chip style for both components
+Teal chips (context):
+  background: var(--teal-d)
+  color: var(--teal)
+  border: 1px solid rgba(34,211,184,0.2)
+  border-radius: 20px
+  padding: 1px 7px
+  font-size: 9px
+  font-weight: 500
+
+Purple chips (output):
+  background: var(--nx-glow)
+  color: var(--nexus2)
+  border: 1px solid rgba(111,95,232,0.2)
+  same sizing
+
+Grey "+N more" chip:
+  background: var(--bg3)
+  color: var(--t4)
+  border: 1px solid var(--border)
+  same sizing
 
 ## Rules
-- Debounce search: use setTimeout/clearTimeout in useEffect — no extra library
-- Panel width is fixed — on small screens it overlaps the list (acceptable for MVP)
-- Row selection and panel are in sync: closing panel deselects row
-- Do not refetch deliveries on panel open — use already fetched list for panel trigger,
-  panel fetches its own detailed data via useDelivery(id)
+- Only BlockCard.tsx and BlockDetailPanel.tsx change
+- Test with mockBlocks — all fields are populated there
+- Keep all existing functionality — this is additive only
+- Do not change card click behaviour or panel open/close
+- Do not change Used In tab
+- Do not change shape legend or type filter tabs
+- Card should remain scannable — new rows are compact (9px chips)

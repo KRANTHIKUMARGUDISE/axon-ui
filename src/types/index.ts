@@ -37,12 +37,26 @@ export interface Pipeline {
   updatedAt: string
 }
 
+export interface StepAgentOutput {
+  summary?: string
+  confidence?: number
+  missingFields?: string[]
+  humanGateReason?: string
+  result?: { score?: number }
+}
+
 export interface DeliveryStep {
   id: string
   name: string
   status: StepStatus
+  nodeName?: string
+  nodeType?: string
   startedAt?: string
   completedAt?: string
+  duration?: string
+  tokenCount?: number
+  agentOutput?: StepAgentOutput
+  errorMessage?: string
   output?: string
   error?: string
 }
@@ -53,6 +67,7 @@ export interface Delivery {
   title: string
   pipelineId: string
   pipelineName: string
+  pipelineSnapshot?: { name: string }
   status: DeliveryStatus
   autonomyLevel: AutonomyLevel
   steps: DeliveryStep[]
@@ -61,6 +76,8 @@ export interface Delivery {
   completedAt?: string
   ownerId: string
   ownerName: string
+  createdBy?: string
+  workspacePath?: string
   repository?: string
   branch?: string
 }
@@ -93,6 +110,9 @@ export interface BlockPort {
   description?: string
 }
 
+export type AdapterType = 'claude-skill' | 'mock' | 'native' | 'legacy-json'
+export type SyncStatus = 'Synced' | 'Stale' | 'Unavailable' | 'Missing' | 'Local' | 'NeverSynced'
+
 export interface BuildingBlock {
   id: string
   name: string
@@ -106,6 +126,17 @@ export interface BuildingBlock {
   usageCount: number
   createdAt: string
   updatedAt: string
+  createdBy?: string
+  usedInPipelineIds?: string[]
+  contextRequirements: string[]
+  outputSchema: string[]
+  adapterType: AdapterType
+  syncStatus: SyncStatus
+  executorType?: string
+  marketplaceSource?: string
+  marketplacePath?: string
+  marketplaceVersion?: string
+  cachedAt?: string
 }
 
 export interface AgentInput {
