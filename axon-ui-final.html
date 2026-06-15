@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXON — UI Design Reference</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#07090f;--bg2:#0c0f1a;--bg3:#111520;--bg4:#161b28;--bg5:#1c2232;
+  --border:rgba(255,255,255,0.055);--border2:rgba(255,255,255,0.09);--border3:rgba(255,255,255,0.14);
+  --nexus:#6f5fe8;--nexus2:#9b87f5;--nexus3:#c4b5fd;--nx-glow:rgba(111,95,232,0.14);
+  --teal:#22d3b8;--teal-d:rgba(34,211,184,0.1);
+  --blue:#38bdf8;--blue-d:rgba(56,189,248,0.1);
+  --amber:#f59e0b;--amber-d:rgba(245,158,11,0.1);
+  --green:#10b981;--green-d:rgba(16,185,129,0.1);
+  --pink:#ec4899;--pink-d:rgba(236,72,153,0.1);
+  --orange:#f97316;--orange-d:rgba(249,115,22,0.1);
+  --red:#ef4444;--red-d:rgba(239,68,68,0.1);
+  --slate:#64748b;
+  --t1:#f1f5f9;--t2:#94a3b8;--t3:#64748b;--t4:#475569;
+  --r:8px;--rl:12px;--rxl:16px;
+}
+
+html,body{background:var(--bg);color:var(--t1);font-family:'Inter',sans-serif;height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased;font-size:14px}
+
+/* ── SHELL ── */
+.shell{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sb{width:216px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column}
+.sb-logo{padding:18px 16px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sb-icon{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#6f5fe8,#9b87f5);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;box-shadow:0 0 14px rgba(111,95,232,0.4)}
+.sb-name{font-size:14px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.sb-name span{color:var(--nexus2)}
+.sb-nav{flex:1;padding:10px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:1px}
+.sb-sect{font-size:10px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:0.8px;padding:10px 10px 5px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--r);cursor:pointer;font-size:12.5px;color:var(--t2);transition:all 0.13s;border:1px solid transparent;user-select:none}
+.sb-item:hover{background:var(--bg3);color:var(--t1)}
+.sb-item.on{background:var(--nx-glow);color:var(--nexus2);border-color:rgba(111,95,232,0.18)}
+.sb-ico{font-size:14px;width:17px;text-align:center;flex-shrink:0}
+.sb-badge{margin-left:auto;background:var(--nexus);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:8px;min-width:18px;text-align:center}
+.sb-foot{padding:10px 8px;border-top:1px solid var(--border);flex-shrink:0}
+.sb-user{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r);cursor:pointer}
+.sb-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-un{font-size:12px;font-weight:500;color:var(--t1)}
+.sb-ur{font-size:10px;color:var(--t3)}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:50px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 22px;gap:14px;flex-shrink:0}
+.tb-title{font-size:15px;font-weight:600;color:var(--t1);flex:1}
+.tb-sub{font-size:11px;color:var(--t3);margin-top:1px}
+.tb-acts{display:flex;align-items:center;gap:8px}
+
+/* screens */
+.scr{flex:1;overflow:auto;display:none;padding:22px}
+.scr.on{display:block}
+.scr-pipeline{flex:1;overflow:hidden;display:none;flex-direction:column}
+.scr-pipeline.on{display:flex}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:var(--r);font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all 0.13s;font-family:inherit;letter-spacing:0.1px}
+.btn-p{background:var(--nexus);color:#fff}.btn-p:hover{background:#5d4fd4}
+.btn-g{background:transparent;color:var(--t2);border:1px solid var(--border2)}.btn-g:hover{background:var(--bg3);color:var(--t1)}
+.btn-teal{background:var(--teal-d);color:var(--teal);border:1px solid rgba(34,211,184,0.2)}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-xs{padding:3px 8px;font-size:10px;font-weight:600}
+
+/* ── BADGES ── */
+.bdg{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;text-transform:uppercase;letter-spacing:0.3px;white-space:nowrap}
+.bdg-green{background:var(--green-d);color:var(--green);border:1px solid rgba(16,185,129,0.2)}
+.bdg-purple{background:var(--nx-glow);color:var(--nexus2);border:1px solid rgba(111,95,232,0.2)}
+.bdg-amber{background:var(--amber-d);color:var(--amber);border:1px solid rgba(245,158,11,0.2)}
+.bdg-blue{background:var(--blue-d);color:var(--blue);border:1px solid rgba(56,189,248,0.2)}
+.bdg-red{background:var(--red-d);color:var(--red);border:1px solid rgba(239,68,68,0.2)}
+.bdg-teal{background:var(--teal-d);color:var(--teal);border:1px solid rgba(34,211,184,0.2)}
+.bdg-slate{background:rgba(100,116,139,0.12);color:var(--t3);border:1px solid rgba(100,116,139,0.2)}
+.bdg-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* ── CARD ── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:18px}
+.card-sm{padding:12px 14px}
+
+/* ── GRIDS ── */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+/* ── STAT CARD ── */
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:16px 18px;position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.stat-lbl{font-size:10px;color:var(--t3);font-weight:500;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.stat-val{font-size:24px;font-weight:700;color:var(--t1);font-family:'JetBrains Mono',monospace;letter-spacing:-1px;line-height:1}
+.stat-sub{font-size:11px;color:var(--t3);margin-top:5px}
+.stat-delta{font-size:11px;font-weight:600;margin-top:4px}
+.up{color:var(--green)}.dn{color:var(--red)}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:var(--border);margin:14px 0}
+
+/* mono */
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* scrollbars */
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* ══════════════════════════
+   MODAL
+══════════════════════════ */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:100;display:none;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rxl);width:480px;max-width:94vw;padding:24px;box-shadow:0 24px 64px rgba(0,0,0,0.6)}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-title{font-size:16px;font-weight:700;color:var(--t1)}
+.modal-close{background:none;border:none;color:var(--t3);font-size:18px;cursor:pointer;padding:2px 6px;border-radius:4px}
+.modal-close:hover{color:var(--t1);background:var(--bg3)}
+.form-row{margin-bottom:14px}
+.form-lbl{font-size:11px;font-weight:600;color:var(--t2);margin-bottom:5px;display:block}
+.form-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:8px 10px;font-size:12px;color:var(--t1);font-family:inherit;outline:none;transition:border-color 0.13s}
+.form-input:focus{border-color:rgba(111,95,232,0.5)}
+.form-select{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:8px 10px;font-size:12px;color:var(--t1);font-family:inherit;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.form-select:focus{border-color:rgba(111,95,232,0.5);outline:none}
+.auto-chips{display:flex;gap:6px;margin-top:6px}
+.auto-chip{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid var(--border2);color:var(--t2);background:var(--bg3);transition:all 0.13s}
+.auto-chip.sel{border-color:var(--nexus2);color:var(--nexus2);background:var(--nx-glow)}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* ══════════════════════════
+   DASHBOARD
+══════════════════════════ */
+.act-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.1s;border-radius:4px;padding-left:4px;padding-right:4px}
+.act-row:last-child{border-bottom:none}
+.act-row:hover{background:var(--bg3)}
+.act-ico{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.act-name{font-size:12.5px;font-weight:500;color:var(--t1);margin-bottom:2px}
+.act-meta{font-size:10px;color:var(--t3)}
+.act-prog-wrap{flex:1;height:3px;background:var(--border2);border-radius:2px;margin:0 10px}
+.act-prog{height:100%;border-radius:2px}
+.ql-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ql-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;cursor:pointer;transition:all 0.13s;display:flex;align-items:center;gap:10px}
+.ql-card:hover{border-color:var(--nexus2);background:var(--nx-glow)}
+.ql-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.ql-name{font-size:12px;font-weight:600;color:var(--t1);margin-bottom:1px}
+.ql-sub{font-size:10px;color:var(--t3)}
+.activity-item{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:11px}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.activity-text{color:var(--t2);flex:1;line-height:1.5}
+.activity-time{color:var(--t4);white-space:nowrap}
+
+/* chart bars */
+.chart-wrap{display:flex;align-items:flex-end;gap:3px;height:60px;margin-top:8px}
+.chart-bar-group{flex:1;display:flex;gap:1px;align-items:flex-end}
+.chart-bar{border-radius:2px 2px 0 0;flex:1;min-height:2px;transition:opacity 0.2s}
+.chart-bar:hover{opacity:0.7}
+.chart-labels{display:flex;gap:3px;margin-top:4px}
+.chart-label{flex:1;text-align:center;font-size:9px;color:var(--t4)}
+.chart-legend{display:flex;gap:12px;margin-top:8px}
+.chart-leg-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t3)}
+.chart-leg-dot{width:7px;height:7px;border-radius:2px}
+
+/* ══════════════════════════
+   DELIVERIES
+══════════════════════════ */
+.del-layout{display:flex;gap:0;height:100%;overflow:hidden}
+.del-list{flex:1;overflow:auto;min-width:0}
+.del-filters{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:200px;max-width:340px}
+.search-ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--t4);font-size:12px;pointer-events:none}
+.search-input{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:7px 10px 7px 28px;font-size:12px;color:var(--t1);font-family:inherit;outline:none}
+.search-input:focus{border-color:rgba(111,95,232,0.4)}
+.filter-select{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:7px 28px 7px 10px;font-size:12px;color:var(--t2);font-family:inherit;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
+.status-tabs{display:flex;gap:4px;margin-bottom:14px}
+.status-tab{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border2);color:var(--t3);background:transparent;transition:all 0.13s}
+.status-tab:hover{color:var(--t1)}
+.status-tab.on{background:var(--nx-glow);color:var(--nexus2);border-color:rgba(111,95,232,0.25)}
+
+.del-table{width:100%;border-collapse:collapse}
+.del-table th{text-align:left;font-size:10px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:0.5px;padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+.del-table td{padding:10px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.del-table tr:last-child td{border-bottom:none}
+.del-table tr.del-row{cursor:pointer;transition:background 0.1s}
+.del-table tr.del-row:hover td{background:var(--bg3)}
+.del-table tr.del-row.sel td{background:var(--nx-glow)}
+.del-id{font-size:12.5px;font-weight:600;color:var(--t1);margin-bottom:2px}
+.del-title-sm{font-size:11px;color:var(--t3)}
+.prog-wrap{width:80px;height:3px;background:var(--border2);border-radius:2px;display:inline-block;vertical-align:middle;margin-right:6px}
+.prog-fill{height:100%;border-radius:2px}
+
+/* slide panel */
+.del-panel{width:340px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border);overflow-y:auto;display:none;flex-direction:column}
+.del-panel.show{display:flex}
+.panel-hd{padding:16px 16px 12px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:8px}
+.panel-close{margin-left:auto;background:none;border:none;color:var(--t3);font-size:16px;cursor:pointer;padding:2px 5px;border-radius:4px;flex-shrink:0}
+.panel-close:hover{color:var(--t1);background:var(--bg3)}
+.panel-body{padding:14px 16px;flex:1}
+.panel-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:14px}
+.panel-tab{padding:7px 12px;font-size:11px;font-weight:600;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.13s;margin-bottom:-1px}
+.panel-tab:hover{color:var(--t2)}
+.panel-tab.on{color:var(--nexus2);border-bottom-color:var(--nexus2)}
+.flow-step{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:11px}
+.flow-step:last-child{border-bottom:none}
+.flow-ico{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.flow-name{flex:1;color:var(--t1);font-weight:500}
+.flow-status{font-size:10px;font-weight:600}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:11px;border-bottom:1px solid var(--border)}
+.kv:last-child{border-bottom:none}
+.kv-k{color:var(--t3)}.kv-v{color:var(--t1);font-weight:500}
+
+/* ══════════════════════════
+   LIVE VIEW
+══════════════════════════ */
+.live-layout{display:grid;grid-template-columns:1fr 300px;gap:18px}
+.rra-banner{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;gap:16px}
+.rra-ring{position:relative;width:72px;height:72px;flex-shrink:0}
+.rra-ring svg{transform:rotate(-90deg)}
+.rra-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rra-score{font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--green);line-height:1}
+.rra-lbl{font-size:8px;color:var(--t4);text-transform:uppercase;letter-spacing:0.4px}
+.step-line-wrap{display:flex;flex-direction:column;gap:0}
+.step-item{display:flex;gap:12px;position:relative}
+.step-connector{position:absolute;left:17px;top:38px;width:2px;background:var(--border);bottom:-2px;z-index:0}
+.step-item:last-child .step-connector{display:none}
+.step-dot{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;position:relative;z-index:1;border:2px solid transparent}
+.s-done{background:var(--green-d);border-color:var(--green)}
+.s-run{background:var(--nx-glow);border-color:var(--nexus2);animation:glow 2s infinite}
+.s-wait{background:var(--bg3);border-color:var(--border2)}
+.s-gate{background:var(--amber-d);border-color:var(--amber)}
+.s-fail{background:var(--red-d);border-color:var(--red)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 var(--nx-glow)}50%{box-shadow:0 0 0 5px transparent}}
+.step-content{flex:1;padding-bottom:18px}
+.step-name{font-size:12.5px;font-weight:600;color:var(--t1);margin-bottom:2px}
+.step-detail{font-size:11px;color:var(--t3);line-height:1.6}
+.step-output{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--teal);background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:7px 9px;margin-top:6px;line-height:1.7}
+.step-time{font-size:10px;color:var(--t4);margin-top:3px}
+.gate-card{background:var(--bg2);border:1.5px solid var(--amber);border-radius:var(--rl);padding:14px;margin-top:6px;box-shadow:0 0 18px rgba(245,158,11,0.07)}
+.gate-title{font-size:12px;font-weight:600;color:var(--amber);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.gate-body{font-size:11px;color:var(--t2);line-height:1.6;margin-bottom:10px}
+.gate-acts{display:flex;gap:7px}
+.btn-approve{background:var(--green-d);color:var(--green);border:1px solid rgba(16,185,129,0.25);padding:6px 12px;border-radius:var(--r);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn-approve:hover{background:rgba(16,185,129,0.18)}
+.btn-redir{background:var(--amber-d);color:var(--amber);border:1px solid rgba(245,158,11,0.25);padding:6px 12px;border-radius:var(--r);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+.error-card{background:var(--bg2);border:1.5px solid var(--red);border-radius:var(--rl);padding:14px;margin-top:6px}
+.error-title{font-size:12px;font-weight:600;color:var(--red);margin-bottom:5px}
+.error-body{font-size:11px;color:var(--t2);line-height:1.6;margin-bottom:10px}
+.sig-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:9px 11px;margin-bottom:6px}
+.sig-type{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px}
+.sig-body{font-size:11px;color:var(--t2);line-height:1.5}
+.sig-time{font-size:9px;color:var(--t4);margin-top:3px;font-family:'JetBrains Mono',monospace}
+
+/* ══════════════════════════
+   PIPELINE CREATOR
+══════════════════════════ */
+.pc-topbar{height:50px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0}
+.pc-name{font-size:13px;font-weight:600;color:var(--t1);background:transparent;border:none;outline:none;font-family:inherit;min-width:160px}
+.pc-name:focus{color:var(--nexus2)}
+.pc-body{flex:1;display:flex;overflow:hidden}
+.pc-palette{width:220px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.pc-pal-hd{padding:12px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.pc-search{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:6px 9px;font-size:11.5px;color:var(--t1);font-family:inherit;outline:none}
+.pc-search:focus{border-color:rgba(111,95,232,0.4)}
+.pc-pal-scroll{flex:1;overflow-y:auto;padding:6px}
+.pc-sect{font-size:9px;font-weight:700;color:var(--t4);text-transform:uppercase;letter-spacing:0.7px;padding:9px 8px 5px}
+.blk-card{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:var(--r);cursor:grab;border:1px solid var(--border);background:var(--bg3);margin-bottom:3px;transition:all 0.13s}
+.blk-card:hover{border-color:var(--border2);background:var(--bg4)}
+.blk-shape{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.blk-nm{font-size:11px;font-weight:500;color:var(--t1)}
+.blk-tp{font-size:9px;color:var(--t3)}
+
+/* Canvas */
+.pc-canvas{flex:1;position:relative;overflow:hidden;background:var(--bg);cursor:default}
+.pc-grid{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.pc-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Canvas nodes */
+.cn{position:absolute;cursor:move;user-select:none}
+.cn-body{background:var(--bg2);border:1.5px solid var(--border2);border-radius:var(--rl);padding:10px 12px;min-width:140px;box-shadow:0 4px 18px rgba(0,0,0,0.28);transition:border-color 0.13s}
+.cn:hover .cn-body{border-color:var(--nexus2);box-shadow:0 0 0 3px var(--nx-glow)}
+.cn.sel .cn-body{border-color:var(--nexus);box-shadow:0 0 0 3px var(--nx-glow)}
+.cn-hd{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.cn-shape{width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cn-nm{font-size:11px;font-weight:600;color:var(--t1)}
+.cn-tp{font-size:9px;color:var(--t4)}
+.cn-cond{font-size:9px;color:var(--t3);background:var(--bg3);border-radius:4px;padding:2px 6px;margin-top:4px;border:1px solid var(--border)}
+.cn-ports{display:flex;justify-content:space-between;margin-top:5px}
+.port{width:9px;height:9px;border-radius:50%;background:var(--bg3);border:2px solid var(--border2);cursor:crosshair;transition:all 0.13s}
+.port:hover{background:var(--nexus2);border-color:var(--nexus)}
+.port-in{margin-left:-4px}.port-out{margin-right:-4px}
+
+/* canvas toolbar */
+.pc-tb{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rl);padding:5px 9px;box-shadow:0 4px 18px rgba(0,0,0,0.35)}
+.pc-tb-btn{width:28px;height:28px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t3);font-size:13px;background:transparent;border:none;transition:all 0.13s}
+.pc-tb-btn:hover{background:var(--bg3);color:var(--t1)}
+.pc-tb-btn.on{background:var(--nx-glow);color:var(--nexus2)}
+.pc-tb-div{width:1px;height:18px;background:var(--border)}
+
+/* legend */
+.pc-legend{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:6px 14px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t3);white-space:nowrap}
+.leg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.leg-line{width:18px;height:1.5px;background:var(--t3);flex-shrink:0}
+.leg-dash{width:18px;height:0;border-top:1.5px dashed var(--t3);flex-shrink:0}
+
+/* validation panel */
+.pc-val{width:210px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.pc-val-hd{padding:12px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--t1);flex-shrink:0}
+.pc-val-scroll{flex:1;overflow-y:auto;padding:10px}
+.val-item{display:flex;align-items:flex-start;gap:7px;margin-bottom:8px;font-size:11px}
+.val-ico{flex-shrink:0;font-size:12px;margin-top:0px}
+.val-txt{color:var(--t2);line-height:1.5}
+.val-txt strong{color:var(--t1)}
+.val-sect{font-size:9px;font-weight:700;color:var(--t4);text-transform:uppercase;letter-spacing:0.6px;margin:10px 0 7px}
+.prop-lbl{font-size:9px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.prop-inp{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:5px 7px;font-size:10.5px;color:var(--t1);font-family:inherit;outline:none;margin-bottom:7px}
+.prop-inp:focus{border-color:rgba(111,95,232,0.4)}
+
+/* minimap */
+.pc-minimap{position:absolute;bottom:50px;right:14px;width:120px;height:80px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden}
+.mm-inner{position:relative;width:100%;height:100%;transform:scale(0.15);transform-origin:top left}
+
+/* ══════════════════════════
+   BUILDING BLOCKS
+══════════════════════════ */
+.bb-type-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.bb-tab{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border2);color:var(--t3);background:transparent;transition:all 0.13s}
+.bb-tab:hover{color:var(--t1)}
+.bb-tab.on{border-color:var(--nexus2);color:var(--nexus2);background:var(--nx-glow)}
+.bb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bb-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:16px;cursor:pointer;transition:all 0.13s;display:flex;flex-direction:column;gap:0}
+.bb-card:hover{border-color:var(--border2);transform:translateY(-1px);box-shadow:0 4px 18px rgba(0,0,0,0.18)}
+.bb-card.sel{border-color:var(--nexus2);background:var(--nx-glow)}
+.bb-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bb-shape{width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bb-nm{font-size:13px;font-weight:600;color:var(--t1);margin-bottom:2px}
+.bb-desc{font-size:11px;color:var(--t2);line-height:1.6;margin-bottom:10px;flex:1}
+.bb-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.bb-tag{font-size:9px;color:var(--t4);background:var(--bg3);border:1px solid var(--border);padding:1px 6px;border-radius:4px}
+.bb-foot{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border)}
+.bb-stat{font-size:10px;color:var(--t3);display:flex;align-items:center;gap:3px}
+
+/* detail panel */
+.bb-panel{width:300px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border);overflow-y:auto;display:none;flex-direction:column}
+.bb-panel.show{display:flex}
+.bb-panel-hd{padding:16px;border-bottom:1px solid var(--border)}
+.io-item{display:flex;align-items:flex-start;gap:6px;padding:5px 0;font-size:11px;border-bottom:1px solid var(--border)}
+.io-item:last-child{border-bottom:none}
+.io-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.io-nm{color:var(--t2);flex:1}
+.used-chip{display:inline-block;font-size:9px;background:var(--bg3);border:1px solid var(--border);color:var(--t3);padding:2px 7px;border-radius:4px;margin:2px}
+
+/* ══════════════════════════
+   ABOUT / STATUS
+══════════════════════════ */
+.conn-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}
+.conn-row:last-child{border-bottom:none}
+.conn-ico{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.conn-nm{flex:1;font-weight:500;color:var(--t1)}
+.conn-detail{font-size:10px;color:var(--t3)}
+
+/* SYNC STATUS DOTS */
+.sync-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block}
+.sync-synced{background:var(--green);box-shadow:0 0 4px var(--green)}
+.sync-stale{background:var(--amber)}
+.sync-unavailable{background:var(--amber)}
+.sync-missing{background:var(--red)}
+.sync-local{background:var(--t4)}
+.sync-never{background:var(--blue)}
+
+/* ════════════════════════════
+   SCREEN 1 — BLOCK REGISTRY
+════════════════════════════ */
+.mp-banner{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:var(--r);padding:10px 14px;margin-bottom:16px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--amber)}
+.mp-banner-icon{font-size:14px;flex-shrink:0}
+.mp-banner-text{flex:1}
+.mp-banner-btn{flex-shrink:0}
+
+.bb-type-tabs{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.bb-tab{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border2);color:var(--t3);background:transparent;transition:all 0.13s}
+.bb-tab:hover{color:var(--t1)}
+.bb-tab.on{border-color:var(--nexus2);color:var(--nexus2);background:var(--nx-glow)}
+
+.bb-layout{display:flex;gap:0;height:calc(100% - 200px);overflow:hidden}
+.bb-grid-wrap{flex:1;overflow-y:auto;padding-right:14px}
+.bb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+/* Block cards */
+.bb-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:16px;cursor:pointer;transition:all 0.13s;position:relative}
+.bb-card:hover{border-color:var(--border2);transform:translateY(-1px);box-shadow:0 4px 18px rgba(0,0,0,0.18)}
+.bb-card.sel{border-color:var(--nexus2);background:var(--nx-glow)}
+.bb-card-sync{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:4px;font-size:9px;color:var(--t4)}
+.bb-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bb-shape{width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bb-nm{font-size:13px;font-weight:600;color:var(--t1);margin-bottom:2px}
+.bb-source{font-size:10px;color:var(--t4);margin-top:1px;display:flex;align-items:center;gap:3px}
+.bb-desc{font-size:11px;color:var(--t2);line-height:1.6;margin-bottom:10px}
+.bb-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.bb-tag{font-size:9px;color:var(--t4);background:var(--bg3);border:1px solid var(--border);padding:1px 6px;border-radius:4px}
+.bb-foot{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border)}
+.bb-stat{font-size:10px;color:var(--t3);display:flex;align-items:center;gap:3px}
+.bb-version{font-size:9px;color:var(--t4);font-family:'JetBrains Mono',monospace}
+
+/* Right panels */
+.side-panel{width:300px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column}
+.panel-hd{padding:16px;border-bottom:1px solid var(--border)}
+.panel-close{background:none;border:none;color:var(--t3);font-size:16px;cursor:pointer;padding:2px 5px;border-radius:4px}
+.panel-close:hover{color:var(--t1);background:var(--bg3)}
+.panel-body{padding:14px 16px;flex:1;overflow-y:auto}
+.panel-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:14px}
+.panel-tab{padding:7px 12px;font-size:11px;font-weight:600;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.panel-tab:hover{color:var(--t2)}
+.panel-tab.on{color:var(--nexus2);border-bottom-color:var(--nexus2)}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:11px;border-bottom:1px solid var(--border)}
+.kv:last-child{border-bottom:none}
+.kv-k{color:var(--t3)}.kv-v{color:var(--t1);font-weight:500}
+.io-item{display:flex;align-items:flex-start;gap:6px;padding:5px 0;font-size:11px;border-bottom:1px solid var(--border)}
+.io-item:last-child{border-bottom:none}
+.io-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.io-nm{color:var(--t2);flex:1}
+.io-req{font-size:9px;color:var(--t4);flex-shrink:0}
+
+/* Import panel */
+.imp-panel{width:320px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column}
+.imp-hd{padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.imp-title{font-size:13px;font-weight:600;color:var(--t1);flex:1}
+.imp-search{padding:12px 16px;border-bottom:1px solid var(--border)}
+.imp-search input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:7px 10px;font-size:12px;color:var(--t1);font-family:inherit;outline:none}
+.imp-search input:focus{border-color:rgba(111,95,232,0.4)}
+.imp-list{flex:1;overflow-y:auto;padding:8px}
+.imp-item{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px;background:var(--bg3);cursor:pointer;transition:all 0.13s}
+.imp-item:hover{border-color:var(--border2)}
+.imp-item.importing{border-color:var(--nexus2);background:var(--nx-glow)}
+.imp-item-icon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;background:var(--bg2);border:1px solid var(--border)}
+.imp-item-name{font-size:12px;font-weight:600;color:var(--t1);margin-bottom:2px}
+.imp-item-meta{font-size:10px;color:var(--t3);margin-bottom:4px}
+.imp-item-desc{font-size:11px;color:var(--t2);line-height:1.5}
+.imp-item-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.imp-status-down{background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.15);border-radius:var(--r);padding:12px 14px;margin:8px;font-size:11px;color:var(--amber);line-height:1.6}
+.imp-footer{padding:12px 16px;border-top:1px solid var(--border);font-size:11px;color:var(--t4);text-align:center}
+.imp-footer a{color:var(--nexus2);cursor:pointer;text-decoration:none}
+.imp-footer a:hover{text-decoration:underline}
+
+/* Availability status bar */
+.avail-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--r);font-size:11px;margin-bottom:12px}
+.avail-up{background:var(--green-d);border:1px solid rgba(16,185,129,0.2);color:var(--green)}
+.avail-down{background:var(--amber-d);border:1px solid rgba(245,158,11,0.2);color:var(--amber)}
+
+/* ════════════════════════════
+   SCREEN 2 — PIPELINE CREATOR
+════════════════════════════ */
+.pc-topbar{height:50px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0}
+.pc-name{font-size:13px;font-weight:600;color:var(--t1);background:transparent;border:none;outline:none;font-family:inherit;min-width:160px}
+.pc-name:focus{color:var(--nexus2)}
+.pc-body{flex:1;display:flex;overflow:hidden}
+
+/* Palette */
+.pc-palette{width:240px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.pc-pal-hd{padding:12px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.pc-pal-hd-row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.pc-pal-title{font-size:11px;font-weight:600;color:var(--t2);flex:1}
+.pc-search{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:6px 9px;font-size:11.5px;color:var(--t1);font-family:inherit;outline:none}
+.pc-search:focus{border-color:rgba(111,95,232,0.4)}
+.pc-pal-avail{display:flex;align-items:center;gap:5px;font-size:10px;padding:6px 8px;border-radius:var(--r);margin-top:8px}
+.pc-pal-avail-up{background:var(--green-d);color:var(--green)}
+.pc-pal-avail-down{background:var(--amber-d);color:var(--amber)}
+.pc-pal-scroll{flex:1;overflow-y:auto;padding:6px}
+.pc-sect{font-size:9px;font-weight:700;color:var(--t4);text-transform:uppercase;letter-spacing:0.7px;padding:9px 8px 5px}
+
+/* Block cards in palette */
+.blk-card{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:var(--r);cursor:grab;border:1px solid var(--border);background:var(--bg3);margin-bottom:3px;transition:all 0.13s;position:relative}
+.blk-card:hover{border-color:var(--border2);background:var(--bg4)}
+.blk-card.unavail{opacity:0.5;cursor:not-allowed}
+.blk-card.unavail:hover{transform:none;border-color:var(--border)}
+.blk-shape{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.blk-nm{font-size:11px;font-weight:500;color:var(--t1)}
+.blk-tp{font-size:9px;color:var(--t3)}
+.blk-src{font-size:9px;color:var(--t4);display:flex;align-items:center;gap:3px;margin-top:1px}
+.blk-sync{position:absolute;top:6px;right:6px}
+
+/* Canvas */
+.pc-canvas{flex:1;position:relative;overflow:hidden;background:var(--bg)}
+.pc-grid{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.pc-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cn{position:absolute;cursor:move;user-select:none}
+.cn-body{background:var(--bg2);border:1.5px solid var(--border2);border-radius:var(--rl);padding:10px 12px;min-width:148px;box-shadow:0 4px 18px rgba(0,0,0,0.28);transition:border-color 0.13s}
+.cn:hover .cn-body{border-color:var(--nexus2);box-shadow:0 0 0 3px var(--nx-glow)}
+.cn.sel .cn-body{border-color:var(--nexus);box-shadow:0 0 0 3px var(--nx-glow)}
+.cn-hd{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.cn-shape{width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cn-nm{font-size:11px;font-weight:600;color:var(--t1)}
+.cn-tp{font-size:9px;color:var(--t4)}
+.cn-src{font-size:9px;color:var(--t4);display:flex;align-items:center;gap:3px;margin-top:2px}
+.cn-sync-warn{font-size:9px;color:var(--amber);background:var(--amber-d);border:1px solid rgba(245,158,11,0.2);border-radius:4px;padding:2px 6px;margin-top:4px}
+.cn-cond{font-size:9px;color:var(--t3);background:var(--bg3);border-radius:4px;padding:2px 6px;margin-top:4px;border:1px solid var(--border)}
+.cn-ports{display:flex;justify-content:space-between;margin-top:5px}
+.port{width:9px;height:9px;border-radius:50%;background:var(--bg3);border:2px solid var(--border2);cursor:crosshair;transition:all 0.13s}
+.port:hover{background:var(--nexus2);border-color:var(--nexus)}
+.port-in{margin-left:-4px}.port-out{margin-right:-4px}
+
+.pc-tb{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rl);padding:5px 9px;box-shadow:0 4px 18px rgba(0,0,0,0.35)}
+.pc-tb-btn{width:28px;height:28px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t3);font-size:13px;background:transparent;border:none;transition:all 0.13s}
+.pc-tb-btn:hover{background:var(--bg3);color:var(--t1)}
+.pc-tb-btn.on{background:var(--nx-glow);color:var(--nexus2)}
+.pc-tb-div{width:1px;height:18px;background:var(--border)}
+
+.pc-legend{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:6px 14px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t3);white-space:nowrap}
+.leg-line{width:18px;height:1.5px;background:var(--t3);flex-shrink:0}
+.leg-dash{width:18px;height:0;border-top:1.5px dashed var(--t3);flex-shrink:0}
+
+/* Right panel — validation + node props */
+.pc-val{width:224px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.pc-val-hd{padding:12px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--t1);flex-shrink:0}
+.pc-val-scroll{flex:1;overflow-y:auto;padding:10px}
+.val-item{display:flex;align-items:flex-start;gap:7px;margin-bottom:8px;font-size:11px}
+.val-ico{flex-shrink:0;font-size:12px}
+.val-txt{color:var(--t2);line-height:1.5}
+.val-txt strong{color:var(--t1)}
+.val-sect{font-size:9px;font-weight:700;color:var(--t4);text-transform:uppercase;letter-spacing:0.6px;margin:10px 0 7px}
+.prop-lbl{font-size:9px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.prop-inp{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:5px 7px;font-size:10.5px;color:var(--t1);font-family:inherit;outline:none;margin-bottom:7px}
+.prop-inp:focus{border-color:rgba(111,95,232,0.4)}
+.prop-select{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:5px 7px;font-size:10.5px;color:var(--t1);font-family:inherit;outline:none;margin-bottom:7px;appearance:none}
+
+/* Marketplace unavailable overlay in canvas */
+.mp-unavail-badge{position:absolute;bottom:55px;left:14px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:var(--r);padding:8px 12px;font-size:11px;color:var(--amber);display:flex;align-items:center;gap:7px;max-width:260px}
+
+/* Minimap */
+.pc-minimap{position:absolute;bottom:50px;right:14px;width:120px;height:80px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ══ SIDEBAR ══ -->
+<div class="sb">
+  <div class="sb-logo">
+    <div class="sb-icon">⚡</div>
+    <div><div class="sb-name">AX<span>ON</span></div></div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-sect">Workspace</div>
+    <div class="sb-item on" onclick="go('dashboard',this)"><span class="sb-ico">⊞</span>Dashboard</div>
+    <div class="sb-item" onclick="go('deliveries',this)"><span class="sb-ico">▷</span>Deliveries<span class="sb-badge">3</span></div>
+    <div class="sb-sect">Design</div>
+    <div class="sb-item" onclick="go('pipeline',this)"><span class="sb-ico">◈</span>Pipeline Creator</div>
+    <div class="sb-item" onclick="go('blocks',this)"><span class="sb-ico">⬡</span>Block Registry</div>
+    <div class="sb-sect">System</div>
+    <div class="sb-item" onclick="go('about',this)"><span class="sb-ico">◎</span>About</div>
+  </div>
+  <div class="sb-foot">
+    <div class="sb-user">
+      <div class="sb-av">AK</div>
+      <div><div class="sb-un">Arun Kumar</div><div class="sb-ur">Platform Engineer</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+
+<!-- ════════════════════════════════
+     DASHBOARD
+════════════════════════════════ -->
+<!-- ════════════════════════
+     DASHBOARD
+════════════════════════ -->
+<div id="scr-dashboard" class="scr on">
+  <div class="topbar" style="position:sticky;top:0;z-index:10;margin:-22px -22px 22px;padding:0 22px">
+    <div><div class="tb-title">Dashboard</div><div class="tb-sub">Autonomous delivery platform</div></div>
+    <div class="tb-acts">
+      <span class="bdg bdg-teal"><span class="bdg-dot"></span>3 running</span>
+      <button class="btn btn-p" onclick="openModal()">+ New Delivery</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="g4" style="margin-bottom:16px">
+    <div class="stat" style="--ac:var(--nexus2)">
+      <div class="stat::after" style="background:var(--nexus2)"></div>
+      <div class="stat-lbl">Active Deliveries</div>
+      <div class="stat-val">7</div>
+      <div class="stat-sub">3 running · 4 waiting</div>
+      <div style="height:2px;background:var(--nexus2);border-radius:1px;margin-top:10px;opacity:0.5"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-lbl">Completed Today</div>
+      <div class="stat-val">12</div>
+      <div class="stat-delta up">↑ 20% vs yesterday</div>
+      <div style="height:2px;background:var(--green);border-radius:1px;margin-top:10px;opacity:0.5"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-lbl">Autonomous Rate</div>
+      <div class="stat-val">78<span style="font-size:14px;color:var(--t3)">%</span></div>
+      <div class="stat-delta up">↑ 12% this sprint</div>
+      <div style="height:2px;background:var(--blue);border-radius:1px;margin-top:10px;opacity:0.5"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-lbl">Team Maturity</div>
+      <div class="stat-val" style="color:var(--nexus2)">S₂</div>
+      <div class="stat-delta" style="color:var(--nexus2)">Improving</div>
+      <div style="height:2px;background:var(--nexus2);border-radius:1px;margin-top:10px;opacity:0.5"></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-bottom:14px">
+    <!-- Active deliveries -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:600;color:var(--t1)">Active Deliveries</div>
+        <button class="btn btn-g btn-sm" onclick="go('deliveries',document.querySelectorAll('.sb-item')[1])">View all</button>
+      </div>
+      <div class="act-row" onclick="go('live',null)">
+        <div class="act-ico" style="background:var(--nx-glow)">⚡</div>
+        <div style="flex:1;min-width:0">
+          <div class="act-name">PROJ-2341 · Payment API refactor</div>
+          <div class="act-meta">SDLC Delivery · Coding Agent running</div>
+        </div>
+        <div class="act-prog-wrap"><div class="act-prog" style="width:66%;background:var(--nexus2)"></div></div>
+        <span class="bdg bdg-purple">66%</span>
+      </div>
+      <div class="act-row">
+        <div class="act-ico" style="background:var(--amber-d)">🚦</div>
+        <div style="flex:1;min-width:0">
+          <div class="act-name">PROJ-2338 · Auth service tests</div>
+          <div class="act-meta">SDLC Delivery · Awaiting human gate</div>
+        </div>
+        <div class="act-prog-wrap"><div class="act-prog" style="width:72%;background:var(--amber)"></div></div>
+        <span class="bdg bdg-amber">Gate</span>
+      </div>
+      <div class="act-row">
+        <div class="act-ico" style="background:var(--teal-d)">📋</div>
+        <div style="flex:1;min-width:0">
+          <div class="act-name">PROJ-2335 · Sprint RRA batch</div>
+          <div class="act-meta">RRA Pipeline · Assessing 8 of 12</div>
+        </div>
+        <div class="act-prog-wrap"><div class="act-prog" style="width:66%;background:var(--teal)"></div></div>
+        <span class="bdg bdg-teal">66%</span>
+      </div>
+    </div>
+
+    <!-- Quick Launch -->
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--t1);margin-bottom:12px">Quick Launch</div>
+      <div class="ql-grid">
+        <div class="ql-card" onclick="openModal()">
+          <div class="ql-icon" style="background:var(--nx-glow)">⚡</div>
+          <div><div class="ql-name">SDLC Delivery</div><div class="ql-sub">Ticket → PR</div></div>
+        </div>
+        <div class="ql-card" onclick="openModal()">
+          <div class="ql-icon" style="background:var(--pink-d)">🔍</div>
+          <div><div class="ql-name">RRA Assessment</div><div class="ql-sub">Readiness check</div></div>
+        </div>
+        <div class="ql-card" onclick="openModal()">
+          <div class="ql-icon" style="background:var(--blue-d)">🧪</div>
+          <div><div class="ql-name">QA Automation</div><div class="ql-sub">Test generation</div></div>
+        </div>
+        <div class="ql-card" onclick="go('pipeline',document.querySelectorAll('.sb-item')[3])">
+          <div class="ql-icon" style="background:var(--teal-d)">+</div>
+          <div><div class="ql-name">New Pipeline</div><div class="ql-sub">Design a flow</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <!-- Delivery chart -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="font-size:13px;font-weight:600;color:var(--t1)">Delivery Overview</div>
+        <span style="font-size:11px;color:var(--t3)">Last 7 days</span>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-bar-group"><div class="chart-bar" style="height:48px;background:var(--green)"></div><div class="chart-bar" style="height:20px;background:var(--amber)"></div><div class="chart-bar" style="height:10px;background:var(--red)"></div></div>
+        <div class="chart-bar-group"><div class="chart-bar" style="height:55px;background:var(--green)"></div><div class="chart-bar" style="height:18px;background:var(--amber)"></div><div class="chart-bar" style="height:8px;background:var(--red)"></div></div>
+        <div class="chart-bar-group"><div class="chart-bar" style="height:40px;background:var(--green)"></div><div class="chart-bar" style="height:22px;background:var(--amber)"></div><div class="chart-bar" style="height:12px;background:var(--red)"></div></div>
+        <div class="chart-bar-group"><div class="chart-bar" style="height:60px;background:var(--green)"></div><div class="chart-bar" style="height:16px;background:var(--amber)"></div><div class="chart-bar" style="height:6px;background:var(--red)"></div></div>
+        <div class="chart-bar-group"><div class="chart-bar" style="height:52px;background:var(--green)"></div><div class="chart-bar" style="height:24px;background:var(--amber)"></div><div class="chart-bar" style="height:9px;background:var(--red)"></div></div>
+        <div class="chart-bar-group"><div class="chart-bar" style="height:68px;background:var(--green)"></div><div class="chart-bar" style="height:20px;background:var(--amber)"></div><div class="chart-bar" style="height:7px;background:var(--red)"></div></div>
+        <div class="chart-bar-group"><div class="chart-bar" style="height:56px;background:var(--green)"></div><div class="chart-bar" style="height:26px;background:var(--amber)"></div><div class="chart-bar" style="height:14px;background:var(--red)"></div></div>
+      </div>
+      <div class="chart-labels">
+        <div class="chart-label">Mon</div><div class="chart-label">Tue</div><div class="chart-label">Wed</div><div class="chart-label">Thu</div><div class="chart-label">Fri</div><div class="chart-label">Sat</div><div class="chart-label">Sun</div>
+      </div>
+      <div class="chart-legend">
+        <div class="chart-leg-item"><div class="chart-leg-dot" style="background:var(--green)"></div>Completed</div>
+        <div class="chart-leg-item"><div class="chart-leg-dot" style="background:var(--amber)"></div>Waiting</div>
+        <div class="chart-leg-item"><div class="chart-leg-dot" style="background:var(--red)"></div>Failed</div>
+      </div>
+    </div>
+
+    <!-- Recent activity -->
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--t1);margin-bottom:12px">Recent Activity</div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--nexus2)"></div><div class="activity-text">PROJ-2341 advanced to Coding Agent</div><div class="activity-time">2m ago</div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--blue)"></div><div class="activity-text">PROJ-2338 reached human gate — awaiting approval</div><div class="activity-time">8m ago</div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--green)"></div><div class="activity-text">PROJ-2329 completed successfully · PR #847 created</div><div class="activity-time">35m ago</div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--red)"></div><div class="activity-text">PROJ-2318 failed — Test Agent error on PaymentService</div><div class="activity-time">1h ago</div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--teal)"></div><div class="activity-text">New pipeline "Security Scan" created by Arun Kumar</div><div class="activity-time">2h ago</div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--green)"></div><div class="activity-text">PROJ-2326 completed · 9m 14s · Dependency update done</div><div class="activity-time">3h ago</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     DELIVERIES
+════════════════════════════════ -->
+<!-- ════════════════════════
+     DELIVERIES
+════════════════════════ -->
+<div id="scr-deliveries" class="scr">
+  <div class="topbar" style="position:sticky;top:0;z-index:10;margin:-22px -22px 0;padding:0 22px">
+    <div><div class="tb-title">Deliveries</div><div class="tb-sub">Track and manage all pipeline executions</div></div>
+    <div class="tb-acts">
+      <button class="btn btn-p" onclick="openModal()">+ New Delivery</button>
+    </div>
+  </div>
+  <div style="display:flex;height:calc(100% - 50px);overflow:hidden">
+    <div class="del-list" style="padding:16px 22px;display:flex;flex-direction:column">
+      <!-- filters -->
+      <div class="del-filters">
+        <div class="search-wrap"><span class="search-ico">🔍</span><input class="search-input" placeholder="Search by ticket ID, title, pipeline…"/></div>
+        <select class="filter-select"><option>All Pipelines</option><option>SDLC Delivery</option><option>RRA Pipeline</option><option>QA Automation</option></select>
+        <select class="filter-select"><option>Last 7 Days</option><option>Today</option><option>Last 30 Days</option></select>
+      </div>
+      <div class="status-tabs">
+        <div class="status-tab on">All <span style="margin-left:3px;opacity:0.6">42</span></div>
+        <div class="status-tab">Running <span style="margin-left:3px;opacity:0.6">3</span></div>
+        <div class="status-tab">Waiting <span style="margin-left:3px;opacity:0.6">2</span></div>
+        <div class="status-tab">Completed <span style="margin-left:3px;opacity:0.6">32</span></div>
+        <div class="status-tab">Failed <span style="margin-left:3px;opacity:0.6">4</span></div>
+        <div class="status-tab">Cancelled <span style="margin-left:3px;opacity:0.6">1</span></div>
+      </div>
+      <div style="flex:1;overflow:auto">
+        <table class="del-table" style="width:100%">
+          <thead><tr><th>Delivery</th><th>Pipeline</th><th>Status</th><th>Progress</th><th>Started</th><th>Duration</th><th>Owner</th><th></th></tr></thead>
+          <tbody>
+            <tr class="del-row sel" onclick="showPanel()">
+              <td><div class="del-id">PROJ-2341</div><div class="del-title-sm">Payment API refactor</div></td>
+              <td><span style="font-size:11px;color:var(--t2)">SDLC Delivery</span></td>
+              <td><span class="bdg bdg-purple"><span class="bdg-dot"></span>Running</span></td>
+              <td><div style="display:flex;align-items:center"><div class="prog-wrap"><div class="prog-fill" style="width:66%;background:var(--nexus2)"></div></div><span style="font-size:11px;color:var(--t2)">66%</span></div></td>
+              <td><span style="font-size:11px;color:var(--t2)">Today 10:15</span></td>
+              <td><span style="font-size:11px;color:var(--t2)">18m 24s</span></td>
+              <td><div class="sb-av" style="width:24px;height:24px;font-size:9px">AK</div></td>
+              <td><button class="btn btn-g btn-xs" onclick="go('live',null);event.stopPropagation()">View →</button></td>
+            </tr>
+            <tr class="del-row" onclick="showPanel()">
+              <td><div class="del-id">PROJ-2338</div><div class="del-title-sm">Auth service tests</div></td>
+              <td><span style="font-size:11px;color:var(--t2)">SDLC Delivery</span></td>
+              <td><span class="bdg bdg-amber"><span class="bdg-dot"></span>Waiting</span></td>
+              <td><div style="display:flex;align-items:center"><div class="prog-wrap"><div class="prog-fill" style="width:72%;background:var(--amber)"></div></div><span style="font-size:11px;color:var(--t2)">72%</span></div></td>
+              <td><span style="font-size:11px;color:var(--t2)">Today 09:40</span></td>
+              <td><span style="font-size:11px;color:var(--t2)">12m 11s</span></td>
+              <td><div class="sb-av" style="width:24px;height:24px;font-size:9px;background:linear-gradient(135deg,var(--pink),var(--nexus))">SM</div></td>
+              <td><button class="btn btn-g btn-xs">View →</button></td>
+            </tr>
+            <tr class="del-row" onclick="showPanel()">
+              <td><div class="del-id">PROJ-2335</div><div class="del-title-sm">Sprint RRA batch</div></td>
+              <td><span style="font-size:11px;color:var(--t2)">RRA Pipeline</span></td>
+              <td><span class="bdg bdg-amber"><span class="bdg-dot"></span>Waiting</span></td>
+              <td><span style="font-size:11px;color:var(--t3)">—</span></td>
+              <td><span style="font-size:11px;color:var(--t2)">Today 09:28</span></td>
+              <td><span style="font-size:11px;color:var(--t2)">—</span></td>
+              <td><div class="sb-av" style="width:24px;height:24px;font-size:9px">AK</div></td>
+              <td><button class="btn btn-g btn-xs">View →</button></td>
+            </tr>
+            <tr class="del-row">
+              <td><div class="del-id">PROJ-2329</div><div class="del-title-sm">Docs automation</div></td>
+              <td><span style="font-size:11px;color:var(--t2)">Automation</span></td>
+              <td><span class="bdg bdg-green"><span class="bdg-dot"></span>Completed</span></td>
+              <td><div style="display:flex;align-items:center"><div class="prog-wrap"><div class="prog-fill" style="width:100%;background:var(--green)"></div></div><span style="font-size:11px;color:var(--t2)">100%</span></div></td>
+              <td><span style="font-size:11px;color:var(--t2)">Today 08:45</span></td>
+              <td><span style="font-size:11px;color:var(--t2)">7m 32s</span></td>
+              <td><div class="sb-av" style="width:24px;height:24px;font-size:9px;background:linear-gradient(135deg,var(--pink),var(--nexus))">SM</div></td>
+              <td><button class="btn btn-g btn-xs">View →</button></td>
+            </tr>
+            <tr class="del-row">
+              <td><div class="del-id">PROJ-2318</div><div class="del-title-sm">Security scan fix</div></td>
+              <td><span style="font-size:11px;color:var(--t2)">Security Pipeline</span></td>
+              <td><span class="bdg bdg-red"><span class="bdg-dot"></span>Failed</span></td>
+              <td><div style="display:flex;align-items:center"><div class="prog-wrap"><div class="prog-fill" style="width:55%;background:var(--red)"></div></div><span style="font-size:11px;color:var(--t2)">55%</span></div></td>
+              <td><span style="font-size:11px;color:var(--t2)">Today 07:55</span></td>
+              <td><span style="font-size:11px;color:var(--t2)">6m 21s</span></td>
+              <td><div class="sb-av" style="width:24px;height:24px;font-size:9px;background:linear-gradient(135deg,var(--amber),var(--orange))">RS</div></td>
+              <td><button class="btn btn-g btn-xs">View →</button></td>
+            </tr>
+            <tr class="del-row">
+              <td><div class="del-id">PROJ-2309</div><div class="del-title-sm">Hotfix deployment</div></td>
+              <td><span style="font-size:11px;color:var(--t2)">Deployment Pipeline</span></td>
+              <td><span class="bdg bdg-green"><span class="bdg-dot"></span>Completed</span></td>
+              <td><div style="display:flex;align-items:center"><div class="prog-wrap"><div class="prog-fill" style="width:100%;background:var(--green)"></div></div><span style="font-size:11px;color:var(--t2)">100%</span></div></td>
+              <td><span style="font-size:11px;color:var(--t2)">Yesterday 17:30</span></td>
+              <td><span style="font-size:11px;color:var(--t2)">4m 48s</span></td>
+              <td><div class="sb-av" style="width:24px;height:24px;font-size:9px;background:linear-gradient(135deg,var(--pink),var(--nexus))">SM</div></td>
+              <td><button class="btn btn-g btn-xs">View →</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--t3)">
+        <span>Showing 1–10 of 42 deliveries</span>
+        <div style="display:flex;gap:4px">
+          <button class="btn btn-g btn-xs">←</button>
+          <button class="btn btn-xs" style="background:var(--nexus);color:#fff">1</button>
+          <button class="btn btn-g btn-xs">2</button>
+          <button class="btn btn-g btn-xs">3</button>
+          <button class="btn btn-g btn-xs">→</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide panel -->
+    <div class="del-panel show" id="delPanel">
+      <div class="panel-hd">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--t1);margin-bottom:2px">PROJ-2341 <span class="bdg bdg-purple" style="vertical-align:middle;margin-left:4px"><span class="bdg-dot"></span>Running</span></div>
+          <div style="font-size:11px;color:var(--t3)">Payment API refactor · SDLC Delivery</div>
+        </div>
+        <button class="panel-close" onclick="document.getElementById('delPanel').classList.remove('show')">✕</button>
+      </div>
+      <div class="panel-body">
+        <div style="margin-bottom:12px">
+          <div style="font-size:11px;color:var(--t3);margin-bottom:4px">Progress — 3 of 5 stages</div>
+          <div style="height:5px;background:var(--border2);border-radius:3px"><div style="width:66%;height:100%;background:var(--nexus2);border-radius:3px"></div></div>
+          <div style="font-size:10px;color:var(--nexus2);margin-top:4px;font-weight:600">66%</div>
+        </div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;margin-bottom:12px">
+          <div style="font-size:10px;color:var(--t3);margin-bottom:3px">Current Stage</div>
+          <div style="display:flex;align-items:center;gap:7px">
+            <svg width="18" height="16" viewBox="0 0 18 16"><rect x="1" y="1" width="16" height="14" rx="3" fill="none" stroke="#38bdf8" stroke-width="1.5"/></svg>
+            <div><div style="font-size:12px;font-weight:600;color:var(--t1)">Coding Agent</div><div style="font-size:10px;color:var(--teal)">● Running for 6m 12s</div></div>
+          </div>
+        </div>
+        <div class="panel-tabs">
+          <div class="panel-tab on">Overview</div>
+          <div class="panel-tab">Timeline</div>
+          <div class="panel-tab">Logs</div>
+        </div>
+        <div style="font-size:10px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Pipeline Flow</div>
+        <div class="flow-step"><div class="flow-ico" style="background:var(--green-d)"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1,5 L4,8 L11,1" stroke="#10b981" stroke-width="1.5" fill="none"/></svg></div><div class="flow-name">RRA Assessment</div><div class="flow-status" style="color:var(--green)">✓ Done</div></div>
+        <div class="flow-step"><div class="flow-ico" style="background:var(--green-d)"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1,5 L4,8 L11,1" stroke="#10b981" stroke-width="1.5" fill="none"/></svg></div><div class="flow-name">Context Fetcher</div><div class="flow-status" style="color:var(--green)">✓ Done</div></div>
+        <div class="flow-step"><div class="flow-ico" style="background:var(--nx-glow)"><div style="width:6px;height:6px;border-radius:50%;background:var(--nexus2);animation:glow 1.5s infinite"></div></div><div class="flow-name">Coding Agent</div><div class="flow-status" style="color:var(--nexus2)">Running</div></div>
+        <div class="flow-step"><div class="flow-ico" style="background:var(--bg3);border:1px solid var(--border)"><span style="font-size:9px;color:var(--t4)">4</span></div><div class="flow-name">Test Agent</div><div class="flow-status" style="color:var(--t4)">Pending</div></div>
+        <div class="flow-step"><div class="flow-ico" style="background:var(--bg3);border:1px solid var(--border)"><span style="font-size:9px;color:var(--t4)">5</span></div><div class="flow-name">PR Creation Agent</div><div class="flow-status" style="color:var(--t4)">Pending</div></div>
+        <div class="div"></div>
+        <div class="kv"><span class="kv-k">Started</span><span class="kv-v">Today 10:15 AM</span></div>
+        <div class="kv"><span class="kv-k">Triggered by</span><span class="kv-v">Arun Kumar</span></div>
+        <div class="kv"><span class="kv-k">Autonomy</span><span class="kv-v" style="color:var(--green)">Autonomous</span></div>
+        <div class="kv"><span class="kv-k">Repository</span><span class="kv-v mono" style="font-size:10px">payment-api</span></div>
+        <div class="kv"><span class="kv-k">Branch</span><span class="kv-v mono" style="font-size:10px">feat/proj-2341</span></div>
+        <div style="margin-top:12px"><button class="btn btn-p" style="width:100%;justify-content:center" onclick="go('live',null)">View Full Delivery →</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     DELIVERY LIVE VIEW
+════════════════════════════════ -->
+<!-- ════════════════════════
+     LIVE VIEW
+════════════════════════ -->
+<div id="scr-live" class="scr">
+  <div class="topbar" style="position:sticky;top:0;z-index:10;margin:-22px -22px 22px;padding:0 22px">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn btn-g btn-sm" onclick="go('deliveries',document.querySelectorAll('.sb-item')[1])">← Deliveries</button>
+        <div class="tb-title">PROJ-2341 — Payment API refactor</div>
+        <span class="bdg bdg-purple"><span class="bdg-dot"></span>Running</span>
+      </div>
+      <div class="tb-sub" style="margin-top:2px;margin-left:88px">SDLC Delivery · Autonomous · Started 18 min ago</div>
+    </div>
+    <div class="tb-acts"><button class="btn btn-g btn-sm">Pause</button></div>
+  </div>
+
+  <!-- RRA banner -->
+  <div class="rra-banner" style="margin-bottom:16px">
+    <div class="rra-ring">
+      <svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="#10b981" stroke-width="7" stroke-dasharray="170 189" stroke-linecap="round"/></svg>
+      <div class="rra-num"><div class="rra-score">89</div><div class="rra-lbl">RRA</div></div>
+    </div>
+    <div style="flex:1">
+      <div style="font-size:12px;font-weight:600;color:var(--t1);margin-bottom:6px">Requirement Readiness — Passed</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="bdg bdg-green">✓ Acceptance criteria</span>
+        <span class="bdg bdg-green">✓ NFRs defined</span>
+        <span class="bdg bdg-green">✓ Domain context found</span>
+        <span class="bdg bdg-amber">⚠ 1 dependency unclear</span>
+      </div>
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <div style="font-size:10px;color:var(--t3)">Autonomy level</div>
+      <div style="font-size:12px;font-weight:600;color:var(--green)">Autonomous</div>
+    </div>
+  </div>
+
+  <div class="live-layout">
+    <div>
+      <div style="font-size:13px;font-weight:600;color:var(--t1);margin-bottom:14px">Pipeline Execution</div>
+      <div class="step-line-wrap">
+
+        <div class="step-item">
+          <div class="step-connector"></div>
+          <div class="step-dot s-done">✓</div>
+          <div class="step-content">
+            <div class="step-name">RRA Assessment <span class="bdg bdg-green" style="margin-left:5px;vertical-align:middle">Done</span></div>
+            <div class="step-detail">Score 89/100 — passed. Proceeding with autonomous delivery.</div>
+            <div class="step-time">22s · 4,100 tokens</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-connector"></div>
+          <div class="step-dot s-done">✓</div>
+          <div class="step-content">
+            <div class="step-name">Context Fetcher <span class="bdg bdg-green" style="margin-left:5px;vertical-align:middle">Done</span></div>
+            <div class="step-detail">Retrieved MINERVA docs — payment-service v3, ADC integration guide, auth patterns</div>
+            <div class="step-output">4 docs loaded · 14,200 tokens context · ADC v2 schema ready</div>
+            <div class="step-time">8s · 3,200 tokens</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-connector"></div>
+          <div class="step-dot s-run">⚡</div>
+          <div class="step-content">
+            <div class="step-name">Coding Agent <span class="bdg bdg-purple" style="margin-left:5px;vertical-align:middle"><span class="bdg-dot"></span>Running</span></div>
+            <div class="step-detail">Implementing PaymentService.cs refactor — applying ADC v2 auth pattern…</div>
+            <div class="step-output">Modified: PaymentService.cs · PaymentController.cs · AdcAuthHandler.cs (new)</div>
+            <div class="step-time">Running 6m 12s · 12,400 tokens so far</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-connector"></div>
+          <div class="step-dot s-gate">🚦</div>
+          <div class="step-content">
+            <div class="step-name" style="color:var(--amber)">Human Gate — PR Review</div>
+            <div class="gate-card">
+              <div class="gate-title">🚦 Approval required before PR creation</div>
+              <div class="gate-body">Coding Agent completed with confidence 0.82. 3 files modified. Test coverage on AdcAuthHandler is 0% — new file with no tests yet. Review changes before PR is raised.</div>
+              <div class="gate-acts">
+                <button class="btn-approve">✓ Approve — create PR</button>
+                <button class="btn-redir">↺ Redirect to test first</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-dot s-wait" style="color:var(--t4);font-size:11px;font-weight:600">5</div>
+          <div class="step-content">
+            <div class="step-name" style="color:var(--t3)">PR Creation Agent</div>
+            <div class="step-detail" style="color:var(--t4)">Waiting — runs after gate approval</div>
+          </div>
+        </div>
+
+        <!-- Error state example (commented context) -->
+        <!--
+        <div class="step-item">
+          <div class="step-dot s-fail">✕</div>
+          <div class="step-content">
+            <div class="step-name" style="color:var(--red)">Test Agent <span class="bdg bdg-red" style="margin-left:5px;vertical-align:middle">Failed</span></div>
+            <div class="error-card">
+              <div class="error-title">✕ Test Agent failed — build error</div>
+              <div class="error-body">Build failed on step 3/4. NullReferenceException in AdcAuthHandler.cs line 42. Retry limit reached (3×).</div>
+              <div><button class="btn btn-g btn-sm">Retry step</button> <button class="btn btn-g btn-sm">View logs</button></div>
+            </div>
+          </div>
+        </div>
+        -->
+
+      </div>
+    </div>
+
+    <!-- Signals -->
+    <div>
+      <div style="font-size:13px;font-weight:600;color:var(--t1);margin-bottom:10px">Live Signals</div>
+      <div class="sig-item"><div class="sig-type" style="color:var(--nexus2)">🧠 Domain match</div><div class="sig-body">ADC v2 pattern matched from context — 94% confidence, auth implementation proceeding without human input</div><div class="sig-time">2 min ago</div></div>
+      <div class="sig-item"><div class="sig-type" style="color:var(--green)">✓ Convention</div><div class="sig-body">Applying team's existing error handling pattern from PaymentController history</div><div class="sig-time">4 min ago</div></div>
+      <div class="sig-item"><div class="sig-type" style="color:var(--blue)">📊 Tokens</div><div class="sig-body">19,700 tokens used · est. 35-45k total · within budget</div><div class="sig-time">Now</div></div>
+      <div class="div"></div>
+      <div style="font-size:12px;font-weight:600;color:var(--t1);margin-bottom:8px">Job Details</div>
+      <div class="card card-sm" style="font-size:11px">
+        <div class="kv"><span class="kv-k">Pipeline</span><span class="kv-v">SDLC Delivery</span></div>
+        <div class="kv"><span class="kv-k">Autonomy</span><span class="kv-v" style="color:var(--green)">Autonomous</span></div>
+        <div class="kv"><span class="kv-k">Triggered by</span><span class="kv-v">Arun Kumar</span></div>
+        <div class="kv"><span class="kv-k">Branch</span><span class="kv-v mono" style="font-size:10px">feat/proj-2341</span></div>
+        <div class="kv"><span class="kv-k">Workspace</span><span class="kv-v mono" style="font-size:10px">/workspaces/job-8821</span></div>
+        <div class="kv"><span class="kv-k">Step</span><span class="kv-v">3 of 5</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PIPELINE CREATOR
+     With Marketplace palette + sync status
+════════════════════════════════ -->
+<div id="scr-pipeline" class="scr-pipeline">
+  <div class="pc-topbar">
+    <button class="btn btn-g btn-sm" onclick="go('blocks',document.querySelectorAll('.sb-item')[3])">← Back</button>
+    <input class="pc-name" value="SDLC Delivery"/>
+    <input style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:5px 8px;font-size:11px;color:var(--t1);font-family:inherit;outline:none;max-width:240px" placeholder="Description (optional)"/>
+    <div style="margin-left:auto;display:flex;gap:7px;align-items:center">
+      <span class="bdg bdg-amber">⚠ 1 warning</span>
+      <span class="bdg bdg-green">✓ Valid</span>
+      <button class="btn btn-g btn-sm">Save Draft</button>
+      <button class="btn btn-p btn-sm">Save Pipeline</button>
+    </div>
+  </div>
+
+  <div class="pc-body">
+
+    <!-- Palette with Marketplace context -->
+    <div class="pc-palette">
+      <div class="pc-pal-hd">
+        <div class="pc-pal-hd-row">
+          <span class="pc-pal-title">Block Registry</span>
+          <span style="font-size:9px;color:var(--t4);cursor:pointer" onclick="go('blocks',document.querySelectorAll('.sb-item')[3])">Manage →</span>
+        </div>
+        <input class="pc-search" placeholder="Search blocks…"/>
+        <!-- Marketplace availability in palette -->
+        <div class="pc-pal-avail pc-pal-avail-up">
+          <span style="width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block"></span>
+          Marketplace reachable
+        </div>
+      </div>
+
+      <div class="pc-pal-scroll">
+
+        <div class="pc-sect">· Decision</div>
+
+        <!-- Synced block in palette -->
+        <div class="blk-card" title="Drag to canvas">
+          <div class="blk-shape"><svg width="26" height="26" viewBox="0 0 26 26"><polygon points="13,1 25,13 13,25 1,13" fill="none" stroke="#ec4899" stroke-width="1.5"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm">RRA Assessment</div>
+            <div class="blk-src"><span class="sync-dot sync-synced" style="width:5px;height:5px"></span>v1.3.0 · Synced</div>
+          </div>
+        </div>
+
+        <div class="blk-card" title="Drag to canvas">
+          <div class="blk-shape"><svg width="26" height="26" viewBox="0 0 26 26"><polygon points="13,1 25,13 13,25 1,13" fill="none" stroke="#ec4899" stroke-width="1.5"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm">Quality Gate</div>
+            <div class="blk-src"><span class="sync-dot sync-never" style="width:5px;height:5px"></span>Not yet synced</div>
+          </div>
+        </div>
+
+        <div class="blk-card" title="Drag to canvas">
+          <div class="blk-shape"><svg width="26" height="26" viewBox="0 0 26 26"><polygon points="13,1 25,13 13,25 1,13" fill="none" stroke="#f59e0b" stroke-width="1.5"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm">Human Approval</div>
+            <div class="blk-src"><span class="sync-dot sync-synced" style="width:5px;height:5px"></span>v1.0.0 · Synced</div>
+          </div>
+        </div>
+
+        <div class="pc-sect">· Execution</div>
+
+        <!-- Stale block in palette — warning shown -->
+        <div class="blk-card" title="Update available — v2.3 in Marketplace">
+          <div class="blk-shape"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="1" y="1" width="24" height="18" rx="4" fill="none" stroke="#38bdf8" stroke-width="1.5"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm">Coding Agent</div>
+            <div class="blk-src"><span class="sync-dot sync-stale" style="width:5px;height:5px"></span>v2.1 · Update available</div>
+          </div>
+        </div>
+
+        <div class="blk-card" title="Drag to canvas">
+          <div class="blk-shape"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="1" y="1" width="24" height="18" rx="4" fill="none" stroke="#38bdf8" stroke-width="1.5"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm">Test Agent</div>
+            <div class="blk-src"><span class="sync-dot sync-unavailable" style="width:5px;height:5px"></span>v1.8 · Using cache</div>
+          </div>
+        </div>
+
+        <div class="blk-card" title="Drag to canvas">
+          <div class="blk-shape"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="1" y="1" width="24" height="18" rx="4" fill="none" stroke="#38bdf8" stroke-width="1.5"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm">PR Creation Agent</div>
+            <div class="blk-src"><span class="sync-dot sync-synced" style="width:5px;height:5px"></span>v3.0.1 · Synced</div>
+          </div>
+        </div>
+
+        <!-- Missing block — not draggable -->
+        <div class="blk-card unavail" title="Cannot use — deleted from Marketplace">
+          <div class="blk-shape"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="1" y="1" width="24" height="18" rx="4" fill="none" stroke="#ef4444" stroke-width="1.5"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm" style="color:var(--red)">Deploy Agent</div>
+            <div class="blk-src" style="color:var(--red)">⚠ Deleted from Marketplace</div>
+          </div>
+        </div>
+
+        <div class="pc-sect">· Knowledge</div>
+
+        <div class="blk-card" title="Drag to canvas">
+          <div class="blk-shape"><svg width="28" height="24" viewBox="0 0 28 24"><polygon points="7,1 21,1 27,12 21,23 7,23 1,12" fill="none" stroke="#22d3b8" stroke-width="1.5"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm">Context Fetcher</div>
+            <div class="blk-src"><span class="sync-dot sync-synced" style="width:5px;height:5px"></span>v1.1.0 · Synced</div>
+          </div>
+        </div>
+
+        <div class="pc-sect">· Control</div>
+
+        <div class="blk-card" title="Drag to canvas">
+          <div class="blk-shape"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="#f59e0b" stroke-width="1.5"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm">Loop</div>
+            <div class="blk-src"><span class="sync-dot sync-local" style="width:5px;height:5px"></span>Local only</div>
+          </div>
+        </div>
+
+        <div class="pc-sect">· I/O</div>
+
+        <div class="blk-card">
+          <div class="blk-shape"><svg width="28" height="20" viewBox="0 0 28 20"><rect x="1" y="1" width="26" height="18" rx="9" fill="none" stroke="#10b981" stroke-width="2"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm">Start</div>
+            <div class="blk-src"><span class="sync-dot sync-local" style="width:5px;height:5px"></span>Built-in</div>
+          </div>
+        </div>
+
+        <div class="blk-card">
+          <div class="blk-shape"><svg width="28" height="20" viewBox="0 0 28 20"><rect x="1" y="1" width="26" height="18" rx="9" fill="none" stroke="#10b981" stroke-width="2"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="blk-nm">End</div>
+            <div class="blk-src"><span class="sync-dot sync-local" style="width:5px;height:5px"></span>Built-in</div>
+          </div>
+        </div>
+
+        <div style="padding:12px 8px;border-top:1px solid var(--border);margin-top:8px">
+          <button class="btn btn-g btn-sm" style="width:100%;justify-content:center;font-size:10px" onclick="go('blocks',document.querySelectorAll('.sb-item')[3])">+ Import more from Marketplace</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="pc-canvas" id="canvas">
+      <div class="pc-grid"></div>
+      <svg class="pc-svg" id="pcSvg">
+        <defs>
+          <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="rgba(111,95,232,0.55)"/></marker>
+          <marker id="arr-g" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="rgba(16,185,129,0.6)"/></marker>
+          <marker id="arr-r" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="rgba(239,68,68,0.6)"/></marker>
+          <marker id="arr-a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="rgba(245,158,11,0.6)"/></marker>
+        </defs>
+        <!-- Start → RRA -->
+        <path d="M 118,82 C 155,82 165,100 190,100" stroke="rgba(111,95,232,0.45)" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+        <!-- RRA → Context (pass) -->
+        <path d="M 340,80 C 380,80 395,65 415,65" stroke="rgba(16,185,129,0.55)" stroke-width="1.5" fill="none" marker-end="url(#arr-g)"/>
+        <!-- RRA → Human (needs info) -->
+        <path d="M 340,115 C 380,115 395,155 415,155" stroke="rgba(245,158,11,0.55)" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arr-a)"/>
+        <!-- RRA → End (out of scope) -->
+        <path d="M 260,130 C 260,200 220,230 200,250" stroke="rgba(239,68,68,0.5)" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arr-r)"/>
+        <!-- Context → Coding -->
+        <path d="M 565,65 C 600,65 610,100 630,100" stroke="rgba(111,95,232,0.45)" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+        <!-- Coding → Test -->
+        <path d="M 780,100 C 815,100 825,100 845,100" stroke="rgba(111,95,232,0.45)" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+        <!-- Test → PR -->
+        <path d="M 985,100 C 1015,100 1025,65 1050,65" stroke="rgba(111,95,232,0.45)" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+        <!-- branch labels -->
+        <text x="358" y="68" font-size="9" fill="#10b981" font-family="Inter">Ready</text>
+        <text x="358" y="140" font-size="9" fill="#f59e0b" font-family="Inter">Needs Info</text>
+        <text x="240" y="195" font-size="9" fill="#ef4444" font-family="Inter">Out of scope</text>
+      </svg>
+
+      <!-- START node -->
+      <div class="cn" style="left:30px;top:65px">
+        <div class="cn-body" style="border-color:rgba(16,185,129,0.4);min-width:80px">
+          <div class="cn-hd"><svg width="20" height="16" viewBox="0 0 20 16"><rect x="1" y="1" width="18" height="14" rx="7" fill="none" stroke="#10b981" stroke-width="1.5"/></svg><div><div class="cn-nm">Start</div><div class="cn-tp">I/O · Built-in</div></div></div>
+          <div class="cn-ports"><div class="port port-in" style="opacity:0.2"></div><div class="port port-out"></div></div>
+        </div>
+      </div>
+
+      <!-- RRA node — selected, shows version -->
+      <div class="cn sel" style="left:190px;top:60px">
+        <div class="cn-body" style="border-color:rgba(236,72,153,0.55)">
+          <div class="cn-hd"><svg width="22" height="22" viewBox="0 0 22 22"><polygon points="11,1 21,11 11,21 1,11" fill="none" stroke="#ec4899" stroke-width="1.5"/></svg>
+          <div><div class="cn-nm">RRA Assessment</div><div class="cn-tp">Decision</div></div></div>
+          <div class="cn-src"><span class="sync-dot sync-synced" style="width:5px;height:5px"></span>marketplace · v1.3.0</div>
+          <div class="cn-cond">score ≥ 80 → Ready · 50-79 → Needs Info · &lt;50 → Out of scope</div>
+          <div class="cn-ports"><div class="port port-in"></div><div class="port port-out"></div></div>
+        </div>
+      </div>
+
+      <!-- CONTEXT node -->
+      <div class="cn" style="left:415px;top:38px">
+        <div class="cn-body" style="border-color:rgba(34,211,184,0.3)">
+          <div class="cn-hd"><svg width="22" height="20" viewBox="0 0 22 20"><polygon points="6,1 16,1 21,10 16,19 6,19 1,10" fill="none" stroke="#22d3b8" stroke-width="1.5"/></svg><div><div class="cn-nm">Context Fetcher</div><div class="cn-tp">Knowledge</div></div></div>
+          <div class="cn-src"><span class="sync-dot sync-synced" style="width:5px;height:5px"></span>marketplace · v1.1.0</div>
+          <div class="cn-ports"><div class="port port-in"></div><div class="port port-out"></div></div>
+        </div>
+      </div>
+
+      <!-- HUMAN node -->
+      <div class="cn" style="left:415px;top:130px">
+        <div class="cn-body" style="border-color:rgba(245,158,11,0.3)">
+          <div class="cn-hd"><svg width="22" height="22" viewBox="0 0 22 22"><polygon points="11,1 21,11 11,21 1,11" fill="none" stroke="#f59e0b" stroke-width="1.5"/></svg><div><div class="cn-nm">Human Approval</div><div class="cn-tp">Decision</div></div></div>
+          <div class="cn-src"><span class="sync-dot sync-synced" style="width:5px;height:5px"></span>marketplace · v1.0.0</div>
+          <div class="cn-ports"><div class="port port-in"></div><div class="port port-out"></div></div>
+        </div>
+      </div>
+
+      <!-- END node (out of scope) -->
+      <div class="cn" style="left:160px;top:235px">
+        <div class="cn-body" style="border-color:rgba(239,68,68,0.3);min-width:80px">
+          <div class="cn-hd"><svg width="20" height="16" viewBox="0 0 20 16"><rect x="1" y="1" width="18" height="14" rx="7" fill="none" stroke="#ef4444" stroke-width="1.5"/></svg><div><div class="cn-nm">End</div><div class="cn-tp">I/O · Out of scope</div></div></div>
+          <div class="cn-ports"><div class="port port-in"></div><div class="port port-out" style="opacity:0.2"></div></div>
+        </div>
+      </div>
+
+      <!-- CODING node — stale, shows warning -->
+      <div class="cn" style="left:630px;top:72px">
+        <div class="cn-body" style="border-color:rgba(245,158,11,0.35)">
+          <div class="cn-hd"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="1" width="20" height="16" rx="3" fill="none" stroke="#38bdf8" stroke-width="1.5"/></svg><div><div class="cn-nm">Coding Agent</div><div class="cn-tp">Execution</div></div></div>
+          <div class="cn-src"><span class="sync-dot sync-stale" style="width:5px;height:5px"></span>marketplace · v2.1 <span style="color:var(--amber)">→ v2.3 available</span></div>
+          <div class="cn-sync-warn">↺ Update available in Marketplace</div>
+          <div class="cn-ports"><div class="port port-in"></div><div class="port port-out"></div></div>
+        </div>
+      </div>
+
+      <!-- TEST node — using cache -->
+      <div class="cn" style="left:845px;top:72px">
+        <div class="cn-body" style="border-color:rgba(245,158,11,0.25)">
+          <div class="cn-hd"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="1" width="20" height="16" rx="3" fill="none" stroke="#38bdf8" stroke-width="1.5"/></svg><div><div class="cn-nm">Test Agent</div><div class="cn-tp">Execution</div></div></div>
+          <div class="cn-src"><span class="sync-dot sync-unavailable" style="width:5px;height:5px"></span>marketplace · v1.8 (cached)</div>
+          <div class="cn-ports"><div class="port port-in"></div><div class="port port-out"></div></div>
+        </div>
+      </div>
+
+      <!-- PR node — synced -->
+      <div class="cn" style="left:1050px;top:38px">
+        <div class="cn-body" style="border-color:rgba(56,189,248,0.3)">
+          <div class="cn-hd"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="1" width="20" height="16" rx="3" fill="none" stroke="#38bdf8" stroke-width="1.5"/></svg><div><div class="cn-nm">PR Creation Agent</div><div class="cn-tp">Execution</div></div></div>
+          <div class="cn-src"><span class="sync-dot sync-synced" style="width:5px;height:5px"></span>marketplace · v3.0.1</div>
+          <div class="cn-ports"><div class="port port-in"></div><div class="port port-out"></div></div>
+        </div>
+      </div>
+
+      <!-- Marketplace unavailable badge (shown when MP is down) -->
+      <div class="mp-unavail-badge" style="display:none" id="mp-unavail">
+        ⚠ Marketplace unreachable — some blocks showing cached versions. Pipelines will still run.
+      </div>
+
+      <!-- Toolbar -->
+      <div class="pc-tb">
+        <button class="pc-tb-btn on">↖</button>
+        <button class="pc-tb-btn">✋</button>
+        <div class="pc-tb-div"></div>
+        <button class="pc-tb-btn">+</button>
+        <button class="pc-tb-btn">100%</button>
+        <button class="pc-tb-btn">−</button>
+        <button class="pc-tb-btn">⊡</button>
+        <div class="pc-tb-div"></div>
+        <button class="pc-tb-btn">⊞</button>
+        <button class="pc-tb-btn">↩</button>
+        <button class="pc-tb-btn">↪</button>
+      </div>
+
+      <!-- Legend -->
+      <div class="pc-legend">
+        <div class="leg-item"><svg width="10" height="10" viewBox="0 0 10 10"><polygon points="5,0 10,5 5,10 0,5" fill="none" stroke="#ec4899" stroke-width="1.2"/></svg>Decision</div>
+        <div class="leg-item"><svg width="12" height="10" viewBox="0 0 12 10"><rect x="0.5" y="0.5" width="11" height="9" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.2"/></svg>Execution</div>
+        <div class="leg-item"><svg width="12" height="10" viewBox="0 0 12 10"><polygon points="3,0 9,0 12,5 9,10 3,10 0,5" fill="none" stroke="#22d3b8" stroke-width="1.2"/></svg>Knowledge</div>
+        <div class="leg-item"><svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="none" stroke="#f59e0b" stroke-width="1.2"/></svg>Control</div>
+        <div class="leg-item"><svg width="14" height="10" viewBox="0 0 14 10"><rect x="0.5" y="0.5" width="13" height="9" rx="4.5" fill="none" stroke="#10b981" stroke-width="1.5"/></svg>Start/End</div>
+        <div class="leg-item"><div class="leg-line"></div>Default</div>
+        <div class="leg-item"><div class="leg-dash"></div>Conditional</div>
+        <div class="leg-item"><span class="sync-dot sync-synced" style="width:6px;height:6px"></span>Synced</div>
+        <div class="leg-item"><span class="sync-dot sync-stale" style="width:6px;height:6px"></span>Stale</div>
+        <div class="leg-item"><span class="sync-dot sync-missing" style="width:6px;height:6px"></span>Missing</div>
+      </div>
+
+      <!-- Minimap -->
+      <div class="pc-minimap">
+        <svg width="120" height="80" viewBox="0 0 1200 300" style="position:absolute;inset:0">
+          <rect x="30" y="55" width="55" height="28" rx="12" fill="none" stroke="#10b981" stroke-width="3"/>
+          <polygon points="215,50 295,90 215,130 135,90" fill="none" stroke="#ec4899" stroke-width="3"/>
+          <polygon points="455,25 535,55 495,90 415,60 415,25" fill="none" stroke="#22d3b8" stroke-width="3"/>
+          <polygon points="455,125 535,155 495,190 415,160 415,125" fill="none" stroke="#f59e0b" stroke-width="3"/>
+          <rect x="645" y="60" width="120" height="60" rx="6" fill="none" stroke="#f59e0b" stroke-width="3"/>
+          <rect x="855" y="60" width="110" height="70" rx="6" fill="none" stroke="#f59e0b" stroke-width="3"/>
+          <rect x="1060" y="30" width="120" height="55" rx="6" fill="none" stroke="#38bdf8" stroke-width="3"/>
+          <line x1="85" y1="70" x2="135" y2="90" stroke="rgba(111,95,232,0.4)" stroke-width="2"/>
+          <line x1="295" y1="70" x2="415" y2="45" stroke="rgba(16,185,129,0.4)" stroke-width="2"/>
+          <line x1="535" y1="50" x2="645" y2="90" stroke="rgba(111,95,232,0.4)" stroke-width="2"/>
+          <line x1="765" y1="90" x2="855" y2="90" stroke="rgba(111,95,232,0.4)" stroke-width="2"/>
+          <line x1="965" y1="75" x2="1060" y2="55" stroke="rgba(111,95,232,0.4)" stroke-width="2"/>
+          <rect x="0" y="0" width="400" height="200" fill="rgba(111,95,232,0.06)" stroke="rgba(111,95,232,0.3)" stroke-width="2"/>
+        </svg>
+      </div>
+
+    </div><!-- end canvas -->
+
+    <!-- Right panel — Inspector -->
+    <div class="pc-val">
+      <div class="pc-val-hd">Inspector</div>
+      <div class="pc-val-scroll">
+
+        <div class="val-sect">Validation</div>
+        <div class="val-item"><span class="val-ico">✅</span><div class="val-txt">Input node defined</div></div>
+        <div class="val-item"><span class="val-ico">✅</span><div class="val-txt">No circular dependencies</div></div>
+        <div class="val-item"><span class="val-ico">✅</span><div class="val-txt">All blocks in registry</div></div>
+        <div class="val-item"><span class="val-ico">⚠️</span><div class="val-txt"><strong>2 blocks have updates available</strong> — Coding Agent v2.3, Test Agent v1.9 in Marketplace</div></div>
+        <div class="val-item"><span class="val-ico">✅</span><div class="val-txt">All branches have default route</div></div>
+
+        <div class="val-sect">Selected — RRA Assessment</div>
+
+        <!-- Marketplace info in inspector -->
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;margin-bottom:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:9px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:0.5px">Marketplace</span>
+            <span style="display:flex;align-items:center;gap:3px;font-size:9px;color:var(--green)"><span class="sync-dot sync-synced" style="width:5px;height:5px"></span>Synced</span>
+          </div>
+          <div style="font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;margin-bottom:2px">marketplace/agents/rra</div>
+          <div style="font-size:10px;color:var(--t4)">Pinned: v1.3.0 · Cached 2h ago</div>
+        </div>
+
+        <div class="prop-lbl">Block ID</div>
+        <input class="prop-inp" value="nexus/rra-agent-v2" readonly/>
+
+        <div class="prop-lbl">Timeout</div>
+        <input class="prop-inp" value="120s"/>
+
+        <div class="prop-lbl">Pinned Version</div>
+        <input class="prop-inp" value="1.3.0" placeholder="Leave empty to use latest"/>
+
+        <div class="prop-lbl">Outcome — Ready (default)</div>
+        <input class="prop-inp" value="score >= 80"/>
+
+        <div class="prop-lbl">Outcome — Needs Info</div>
+        <input class="prop-inp" value="score >= 50 AND score < 80"/>
+
+        <div class="prop-lbl">Outcome — Out of scope</div>
+        <input class="prop-inp" value="score < 50"/>
+
+        <div style="margin-top:8px">
+          <button class="btn btn-teal btn-xs" style="width:100%;justify-content:center">↺ Sync from Marketplace</button>
+        </div>
+
+        <div class="val-sect">Pipeline Stats</div>
+        <div class="val-item"><span class="val-ico">📦</span><div class="val-txt"><strong>8 nodes</strong> · 3 marketplace · 2 local · 2 cached</div></div>
+        <div class="val-item"><span class="val-ico">🔀</span><div class="val-txt"><strong>3 branches</strong> · 0 parallel</div></div>
+        <div class="val-item"><span class="val-ico">⏱</span><div class="val-txt">Est. <strong>8–14 min</strong> per run</div></div>
+        <div class="val-item"><span class="val-ico">⚠️</span><div class="val-txt"><strong>2 updates available</strong> — sync before saving?</div></div>
+
+      </div>
+    </div>
+
+  </div>
+</div><!-- end pipeline screen -->
+
+<!-- ════════════════════════════════
+     BLOCK REGISTRY
+     Marketplace-connected
+════════════════════════════════ -->
+<div id="scr-blocks" class="scr on">
+  <div class="topbar" style="position:sticky;top:0;z-index:10;margin:-22px -22px 0;padding:0 22px">
+    <div>
+      <div class="tb-title">Block Registry</div>
+      <div class="tb-sub">Agents imported from Marketplace — your working set for pipeline creation</div>
+    </div>
+    <div class="tb-acts">
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green);background:var(--green-d);border:1px solid rgba(16,185,129,0.2);padding:4px 10px;border-radius:20px">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block"></span>
+        Marketplace reachable
+      </div>
+      <button class="btn btn-g btn-sm">↺ Sync all</button>
+      <button class="btn btn-p btn-sm" onclick="showImport()">+ Import from Marketplace</button>
+    </div>
+  </div>
+
+  <div style="padding:16px 22px 0">
+    <!-- Availability bar — shown when reachable -->
+    <div class="avail-bar avail-up" style="display:none" id="avail-down">
+      ⚠ Marketplace unreachable — showing cached blocks only. New imports unavailable until connection restored.
+      <button class="btn btn-g btn-xs" style="margin-left:auto;flex-shrink:0">Retry</button>
+    </div>
+
+    <!-- Type filter tabs -->
+    <div class="bb-type-tabs">
+      <div class="bb-tab on">All Blocks <span style="opacity:0.6;margin-left:3px">10</span></div>
+      <div class="bb-tab">
+        <svg width="9" height="9" viewBox="0 0 9 9"><polygon points="4.5,0 9,4.5 4.5,9 0,4.5" fill="none" stroke="#ec4899" stroke-width="1.2"/></svg>
+        Decision 3
+      </div>
+      <div class="bb-tab">
+        <svg width="10" height="8" viewBox="0 0 10 8"><rect x="0.5" y="0.5" width="9" height="7" rx="1.5" fill="none" stroke="#38bdf8" stroke-width="1.2"/></svg>
+        Execution 4
+      </div>
+      <div class="bb-tab">
+        <svg width="10" height="8" viewBox="0 0 10 8"><polygon points="2.5,0.5 7.5,0.5 9.5,4 7.5,7.5 2.5,7.5 0.5,4" fill="none" stroke="#22d3b8" stroke-width="1.2"/></svg>
+        Knowledge 2
+      </div>
+      <div class="bb-tab">
+        <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3.5" fill="none" stroke="#f59e0b" stroke-width="1.2"/></svg>
+        Control 1
+      </div>
+    </div>
+  </div>
+
+  <!-- Main layout: grid + panels -->
+  <div style="display:flex;height:calc(100vh - 210px);overflow:hidden;padding:0 22px">
+
+    <!-- Block grid -->
+    <div class="bb-grid-wrap" style="flex:1;overflow-y:auto;padding-right:14px;padding-top:4px">
+      <div class="bb-grid">
+
+        <!-- SYNCED block -->
+        <div class="bb-card sel" onclick="showDetail('rra')">
+          <div class="bb-card-sync">
+            <span class="sync-dot sync-synced"></span>
+            <span style="font-size:9px;color:var(--t4)">v1.3.0</span>
+          </div>
+          <div class="bb-hd">
+            <div class="bb-shape"><svg width="36" height="36" viewBox="0 0 36 36"><polygon points="18,2 34,18 18,34 2,18" fill="none" stroke="#ec4899" stroke-width="1.5"/><text x="18" y="22" text-anchor="middle" font-size="8" fill="#ec4899">RRA</text></svg></div>
+            <div>
+              <div class="bb-nm">RRA Assessment</div>
+              <div class="bb-source">
+                <svg width="9" height="9" viewBox="0 0 9 9"><path d="M1,1 L8,1 L8,6 L5,6 L5,8 L3,8 L3,6 L1,6 Z" fill="none" stroke="currentColor" stroke-width="0.8"/></svg>
+                marketplace/agents/rra
+              </div>
+            </div>
+          </div>
+          <div class="bb-desc">Assesses requirement readiness using RRA framework and routes to next step based on score.</div>
+          <div class="bb-tags"><span class="bb-tag">rra</span><span class="bb-tag">assessment</span><span class="bb-tag">readiness</span></div>
+          <div class="bb-foot">
+            <span class="bb-stat">⭐ 4.9</span>
+            <span class="bb-stat">▶ 1,240 runs</span>
+            <span class="bdg bdg-green" style="margin-left:auto;font-size:9px">Verified</span>
+          </div>
+        </div>
+
+        <!-- STALE block -->
+        <div class="bb-card" onclick="showDetail('coding')">
+          <div class="bb-card-sync">
+            <span class="sync-dot sync-stale"></span>
+            <span style="font-size:9px;color:var(--amber)">v2.1 → v2.3</span>
+          </div>
+          <div class="bb-hd">
+            <div class="bb-shape"><svg width="36" height="30" viewBox="0 0 36 30"><rect x="1" y="1" width="34" height="28" rx="5" fill="none" stroke="#38bdf8" stroke-width="1.5"/><text x="18" y="19" text-anchor="middle" font-size="8" fill="#38bdf8">CODE</text></svg></div>
+            <div>
+              <div class="bb-nm">Coding Agent</div>
+              <div class="bb-source">
+                <svg width="9" height="9" viewBox="0 0 9 9"><path d="M1,1 L8,1 L8,6 L5,6 L5,8 L3,8 L3,6 L1,6 Z" fill="none" stroke="currentColor" stroke-width="0.8"/></svg>
+                marketplace/agents/coding
+              </div>
+            </div>
+          </div>
+          <div class="bb-desc">Implements code changes based on requirements and context. Applies team conventions.</div>
+          <div class="bb-tags"><span class="bb-tag">code</span><span class="bb-tag">implement</span></div>
+          <div class="bb-foot">
+            <span class="bb-stat">⭐ 4.8</span>
+            <span class="bb-stat">▶ 3,400 runs</span>
+            <span class="bdg bdg-amber" style="margin-left:auto;font-size:9px">Update available</span>
+          </div>
+        </div>
+
+        <!-- MISSING block -->
+        <div class="bb-card" onclick="showDetail('deploy')">
+          <div class="bb-card-sync">
+            <span class="sync-dot sync-missing"></span>
+            <span style="font-size:9px;color:var(--red)">Deleted</span>
+          </div>
+          <div class="bb-hd">
+            <div class="bb-shape"><svg width="36" height="30" viewBox="0 0 36 30"><rect x="1" y="1" width="34" height="28" rx="5" fill="none" stroke="#ef4444" stroke-width="1.5"/><text x="18" y="19" text-anchor="middle" font-size="8" fill="#ef4444">DEP</text></svg></div>
+            <div>
+              <div class="bb-nm">Deploy Agent</div>
+              <div class="bb-source" style="color:var(--red)">
+                ⚠ Deleted from Marketplace
+              </div>
+            </div>
+          </div>
+          <div class="bb-desc">Deploys to environment. This agent has been removed from the Marketplace.</div>
+          <div class="bb-tags"><span class="bb-tag">deploy</span><span class="bb-tag">release</span></div>
+          <div class="bb-foot">
+            <span class="bb-stat">▶ 340 runs</span>
+            <span class="bdg bdg-red" style="margin-left:auto;font-size:9px">⚠ Missing</span>
+          </div>
+        </div>
+
+        <!-- UNAVAILABLE (cached) -->
+        <div class="bb-card" onclick="showDetail('test')">
+          <div class="bb-card-sync">
+            <span class="sync-dot sync-unavailable"></span>
+            <span style="font-size:9px;color:var(--amber)">Cached v1.8</span>
+          </div>
+          <div class="bb-hd">
+            <div class="bb-shape"><svg width="36" height="30" viewBox="0 0 36 30"><rect x="1" y="1" width="34" height="28" rx="5" fill="none" stroke="#38bdf8" stroke-width="1.5"/><text x="18" y="19" text-anchor="middle" font-size="8" fill="#38bdf8">TEST</text></svg></div>
+            <div>
+              <div class="bb-nm">Test Agent</div>
+              <div class="bb-source">
+                <svg width="9" height="9" viewBox="0 0 9 9"><path d="M1,1 L8,1 L8,6 L5,6 L5,8 L3,8 L3,6 L1,6 Z" fill="none" stroke="currentColor" stroke-width="0.8"/></svg>
+                marketplace/agents/test
+              </div>
+            </div>
+          </div>
+          <div class="bb-desc">Runs tests, validates results and produces test reports. Supports loop retry.</div>
+          <div class="bb-tags"><span class="bb-tag">test</span><span class="bb-tag">validate</span></div>
+          <div class="bb-foot">
+            <span class="bb-stat">⭐ 4.6</span>
+            <span class="bb-stat">▶ 2,890 runs</span>
+            <span class="bdg bdg-amber" style="margin-left:auto;font-size:9px">Using cache</span>
+          </div>
+        </div>
+
+        <!-- LOCAL block -->
+        <div class="bb-card" onclick="showDetail('mock')">
+          <div class="bb-card-sync">
+            <span class="sync-dot sync-local"></span>
+            <span style="font-size:9px;color:var(--t4)">Local</span>
+          </div>
+          <div class="bb-hd">
+            <div class="bb-shape"><svg width="36" height="30" viewBox="0 0 36 30"><rect x="1" y="1" width="34" height="28" rx="5" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="18" y="19" text-anchor="middle" font-size="7" fill="#64748b">MOCK</text></svg></div>
+            <div>
+              <div class="bb-nm">Mock Agent</div>
+              <div class="bb-source" style="color:var(--t4)">Local only — not in Marketplace</div>
+            </div>
+          </div>
+          <div class="bb-desc">Simulates agent execution for testing pipelines. Not sourced from Marketplace.</div>
+          <div class="bb-tags"><span class="bb-tag">mock</span><span class="bb-tag">test</span><span class="bb-tag">dev</span></div>
+          <div class="bb-foot">
+            <span class="bb-stat">▶ 120 runs</span>
+            <span class="bdg bdg-slate" style="margin-left:auto;font-size:9px">Local</span>
+          </div>
+        </div>
+
+        <!-- SYNCED context fetcher -->
+        <div class="bb-card" onclick="showDetail('ctx')">
+          <div class="bb-card-sync">
+            <span class="sync-dot sync-synced"></span>
+            <span style="font-size:9px;color:var(--t4)">v1.1.0</span>
+          </div>
+          <div class="bb-hd">
+            <div class="bb-shape"><svg width="36" height="30" viewBox="0 0 36 30"><polygon points="9,1 27,1 35,15 27,29 9,29 1,15" fill="none" stroke="#22d3b8" stroke-width="1.5"/><text x="18" y="19" text-anchor="middle" font-size="7" fill="#22d3b8">CTX</text></svg></div>
+            <div>
+              <div class="bb-nm">Context Fetcher</div>
+              <div class="bb-source">
+                <svg width="9" height="9" viewBox="0 0 9 9"><path d="M1,1 L8,1 L8,6 L5,6 L5,8 L3,8 L3,6 L1,6 Z" fill="none" stroke="currentColor" stroke-width="0.8"/></svg>
+                marketplace/agents/context
+              </div>
+            </div>
+          </div>
+          <div class="bb-desc">Fetches relevant context from MINERVA, codebase and knowledge base.</div>
+          <div class="bb-tags"><span class="bb-tag">context</span><span class="bb-tag">minerva</span></div>
+          <div class="bb-foot">
+            <span class="bb-stat">⭐ 4.7</span>
+            <span class="bb-stat">▶ 2,100 runs</span>
+            <span class="bdg bdg-green" style="margin-left:auto;font-size:9px">Verified</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Local block link -->
+      <div style="padding:14px 0;text-align:center;font-size:11px;color:var(--t4)">
+        Or <span style="color:var(--nexus2);cursor:pointer" onclick="showDetail('create')">create a local block manually</span> — not shared with Marketplace
+      </div>
+    </div>
+
+    <!-- DETAIL PANEL — RRA (default) -->
+    <div class="side-panel" id="detail-panel">
+      <div class="panel-hd">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <svg width="32" height="32" viewBox="0 0 32 32"><polygon points="16,2 30,16 16,30 2,16" fill="none" stroke="#ec4899" stroke-width="1.5"/><text x="16" y="20" text-anchor="middle" font-size="7" fill="#ec4899">RRA</text></svg>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:700;color:var(--t1)">RRA Assessment</div>
+            <div style="display:flex;align-items:center;gap:5px;margin-top:3px">
+              <span class="bdg bdg-red" style="font-size:9px">Decision</span>
+              <span class="sync-dot sync-synced"></span>
+              <span style="font-size:9px;color:var(--green)">Synced v1.3.0</span>
+            </div>
+          </div>
+          <button class="panel-close">✕</button>
+        </div>
+        <div style="font-size:11px;color:var(--t2);line-height:1.6">Assesses requirement readiness and routes to appropriate next step based on score.</div>
+      </div>
+      <div class="panel-body">
+        <div class="panel-tabs">
+          <div class="panel-tab on">Details</div>
+          <div class="panel-tab">Used In</div>
+          <div class="panel-tab">History</div>
+        </div>
+
+        <!-- Marketplace source info -->
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;margin-bottom:12px">
+          <div style="font-size:10px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">Marketplace Source</div>
+          <div style="font-size:11px;color:var(--t2);margin-bottom:3px;font-family:'JetBrains Mono',monospace;font-size:10px">marketplace/agents/rra-assessment</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--t3)">
+            <span>Pinned:</span><span style="color:var(--t1);font-family:'JetBrains Mono',monospace">v1.3.0</span>
+            <span style="margin-left:auto;color:var(--green)">↺ Synced 2h ago</span>
+          </div>
+        </div>
+
+        <div style="font-size:10px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Details</div>
+        <div class="kv"><span class="kv-k">Version</span><span class="kv-v mono" style="font-size:10px">1.3.0</span></div>
+        <div class="kv"><span class="kv-k">Adapter</span><span class="kv-v">Claude Skill</span></div>
+        <div class="kv"><span class="kv-k">Executor</span><span class="kv-v mono" style="font-size:10px">rra-assessment</span></div>
+        <div class="kv"><span class="kv-k">Runs</span><span class="kv-v">1,240</span></div>
+        <div class="kv"><span class="kv-k">Success rate</span><span class="kv-v" style="color:var(--green)">91%</span></div>
+        <div class="kv"><span class="kv-k">Cache TTL</span><span class="kv-v">24 hours</span></div>
+        <div class="kv"><span class="kv-k">Cached at</span><span class="kv-v">Today 09:14</span></div>
+
+        <div class="div"></div>
+        <div style="font-size:10px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Inputs</div>
+        <div class="io-item"><div class="io-dot" style="background:var(--nexus2)"></div><div class="io-nm">Requirements (text / url / doc)</div><div class="io-req">required</div></div>
+        <div class="io-item"><div class="io-dot" style="background:var(--t4)"></div><div class="io-nm">Domain context</div><div class="io-req">optional</div></div>
+        <div class="io-item"><div class="io-dot" style="background:var(--t4)"></div><div class="io-nm">Acceptance criteria</div><div class="io-req">optional</div></div>
+
+        <div class="div"></div>
+        <div style="font-size:10px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Outputs</div>
+        <div class="io-item"><div class="io-dot" style="background:var(--green)"></div><div class="io-nm">RRA Score (0–100)</div></div>
+        <div class="io-item"><div class="io-dot" style="background:var(--green)"></div><div class="io-nm">Readiness Level</div></div>
+        <div class="io-item"><div class="io-dot" style="background:var(--green)"></div><div class="io-nm">Missing fields list</div></div>
+        <div class="io-item"><div class="io-dot" style="background:var(--green)"></div><div class="io-nm">Reasoning / notes</div></div>
+
+        <div class="div"></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn btn-p btn-sm" style="flex:1;justify-content:center">Add to pipeline</button>
+          <button class="btn btn-teal btn-sm">↺ Sync</button>
+          <button class="btn btn-g btn-sm">Edit</button>
+        </div>
+        <div style="margin-top:8px;text-align:center">
+          <span style="font-size:10px;color:var(--t4);cursor:pointer">⚠ Deactivate block</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORT PANEL (shown when Import button clicked) -->
+    <div class="imp-panel" id="import-panel" style="display:none">
+      <div class="imp-hd">
+        <span style="font-size:13px;font-weight:600;color:var(--t1)">Import from Marketplace</span>
+        <button class="panel-close" onclick="hideImport()" style="margin-left:auto">✕</button>
+      </div>
+
+      <!-- Marketplace availability -->
+      <div style="padding:10px 14px;border-bottom:1px solid var(--border)">
+        <div class="pc-pal-avail pc-pal-avail-up" style="margin-top:0">
+          <span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block"></span>
+          Marketplace reachable · github.com/org/marketplace
+        </div>
+      </div>
+
+      <div class="imp-search">
+        <input placeholder="Search agents in Marketplace…" value=""/>
+      </div>
+
+      <div style="padding:6px 8px;border-bottom:1px solid var(--border);font-size:10px;color:var(--t4)">
+        Showing 12 agents · 3 already imported
+      </div>
+
+      <div class="imp-list">
+
+        <!-- Already imported -->
+        <div class="imp-item" style="opacity:0.6;cursor:default">
+          <div class="imp-item-icon" style="background:var(--green-d)">
+            <svg width="18" height="18" viewBox="0 0 18 18"><polygon points="9,1 17,9 9,17 1,9" fill="none" stroke="#ec4899" stroke-width="1.5"/></svg>
+          </div>
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:6px">
+              <div class="imp-item-name">RRA Assessment</div>
+              <span class="bdg bdg-green" style="font-size:9px">✓ Imported</span>
+            </div>
+            <div class="imp-item-meta">v1.3.0 · Decision · by Platform Team</div>
+            <div class="imp-item-desc">Requirement readiness assessment with routing</div>
+          </div>
+        </div>
+
+        <!-- Available to import -->
+        <div class="imp-item importing" id="import-pr">
+          <div class="imp-item-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="#38bdf8" stroke-width="1.5"/></svg>
+          </div>
+          <div style="flex:1">
+            <div class="imp-item-name">PR Creation Agent</div>
+            <div class="imp-item-meta">v3.0.1 · Execution · by DevEx Team</div>
+            <div class="imp-item-desc">Creates pull requests with context, description, linked tickets and change summary.</div>
+            <div class="imp-item-foot">
+              <div style="display:flex;gap:4px">
+                <span class="bdg bdg-green" style="font-size:9px">Verified</span>
+                <span style="font-size:10px;color:var(--t3)">▶ 5,200 runs</span>
+              </div>
+              <button class="btn btn-p btn-xs">Import</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="imp-item">
+          <div class="imp-item-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18"><polygon points="5,1 13,1 17,9 13,17 5,17 1,9" fill="none" stroke="#22d3b8" stroke-width="1.5"/></svg>
+          </div>
+          <div style="flex:1">
+            <div class="imp-item-name">Knowledge Search</div>
+            <div class="imp-item-meta">v1.4.0 · Knowledge · by AI CoE</div>
+            <div class="imp-item-desc">Searches across MINERVA and knowledge base, returns relevant context for agent execution.</div>
+            <div class="imp-item-foot">
+              <div style="display:flex;gap:4px">
+                <span class="bdg bdg-green" style="font-size:9px">Verified</span>
+                <span style="font-size:10px;color:var(--t3)">▶ 3,100 runs</span>
+              </div>
+              <button class="btn btn-p btn-xs">Import</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="imp-item">
+          <div class="imp-item-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="#38bdf8" stroke-width="1.5"/></svg>
+          </div>
+          <div style="flex:1">
+            <div class="imp-item-name">Security Scanner</div>
+            <div class="imp-item-meta">v2.0.0 · Execution · by Security Guild</div>
+            <div class="imp-item-desc">Runs security analysis on code changes, identifies vulnerabilities and suggests fixes.</div>
+            <div class="imp-item-foot">
+              <div style="display:flex;gap:4px">
+                <span class="bdg bdg-blue" style="font-size:9px">New</span>
+                <span style="font-size:10px;color:var(--t3)">▶ 890 runs</span>
+              </div>
+              <button class="btn btn-p btn-xs">Import</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="imp-item">
+          <div class="imp-item-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#f59e0b" stroke-width="1.5"/></svg>
+          </div>
+          <div style="flex:1">
+            <div class="imp-item-name">Quality Gate</div>
+            <div class="imp-item-meta">v1.2.0 · Decision · by Platform Team</div>
+            <div class="imp-item-desc">Evaluates quality criteria and routes pipeline based on pass/fail outcome.</div>
+            <div class="imp-item-foot">
+              <div style="display:flex;gap:4px">
+                <span class="bdg bdg-green" style="font-size:9px">Verified</span>
+                <span style="font-size:10px;color:var(--t3)">▶ 1,400 runs</span>
+              </div>
+              <button class="btn btn-p btn-xs">Import</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="imp-footer">
+        Can't find an agent?
+        <a onclick="">Browse full Marketplace on GitHub ↗</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     ABOUT
+════════════════════════════════ -->
+<!-- ════════════════════════
+     ABOUT
+════════════════════════ -->
+<div id="scr-about" class="scr">
+  <div class="topbar" style="position:sticky;top:0;z-index:10;margin:-22px -22px 22px;padding:0 22px">
+    <div class="tb-title">About</div>
+  </div>
+  <div style="max-width:640px">
+    <div class="card" style="margin-bottom:14px;display:flex;align-items:center;gap:16px">
+      <div class="sb-icon" style="width:48px;height:48px;border-radius:12px;font-size:20px">⚡</div>
+      <div>
+        <div style="font-size:18px;font-weight:700;color:var(--t1)">CDF <span style="color:var(--nexus2)">Nexus</span></div>
+        <div style="font-size:12px;color:var(--t3);margin-top:2px">Autonomous delivery platform · v0.1.0 MVP</div>
+      </div>
+      <span class="bdg bdg-green" style="margin-left:auto">Up to date</span>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div style="font-size:12px;font-weight:600;color:var(--t1);margin-bottom:14px">Connections</div>
+      <div class="conn-row">
+        <div class="conn-ico" style="background:var(--nx-glow)">🤖</div>
+        <div style="flex:1"><div class="conn-nm">Claude API</div><div class="conn-detail">Model: claude-sonnet-4-6 · Server configured</div></div>
+        <span class="bdg bdg-green"><span class="bdg-dot"></span>Connected</span>
+      </div>
+      <div class="conn-row">
+        <div class="conn-ico" style="background:var(--blue-d)">🔵</div>
+        <div style="flex:1"><div class="conn-nm">Jira</div><div class="conn-detail">company.atlassian.net · Read only (MVP)</div></div>
+        <span class="bdg bdg-green"><span class="bdg-dot"></span>Connected</span>
+      </div>
+      <div class="conn-row">
+        <div class="conn-ico" style="background:var(--bg3)">⬛</div>
+        <div style="flex:1"><div class="conn-nm">GitHub</div><div class="conn-detail">github.com/org · Read + PR creation</div></div>
+        <span class="bdg bdg-green"><span class="bdg-dot"></span>Connected</span>
+      </div>
+      <div class="conn-row">
+        <div class="conn-ico" style="background:var(--teal-d)">🟢</div>
+        <div style="flex:1"><div class="conn-nm">MongoDB</div><div class="conn-detail">localhost:27017 · nexus_db</div></div>
+        <span class="bdg bdg-green"><span class="bdg-dot"></span>Connected</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div style="font-size:12px;font-weight:600;color:var(--t1);margin-bottom:14px">Preferences</div>
+      <div class="kv"><span class="kv-k">Display name</span><span class="kv-v">Arun Kumar</span></div>
+      <div class="kv"><span class="kv-k">Theme</span><span class="kv-v">Dark</span></div>
+      <div class="kv"><span class="kv-k">Default pipeline</span><span class="kv-v">SDLC Delivery</span></div>
+      <div class="kv"><span class="kv-k">Default autonomy</span><span class="kv-v">Supervised</span></div>
+      <div class="kv"><span class="kv-k">Notifications</span><span class="kv-v" style="color:var(--green)">On</span></div>
+    </div>
+
+    <div style="font-size:11px;color:var(--t4);text-align:center">CDF Nexus v0.1.0 (MVP) · © 2026 · Platform, Data & AI</div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+</div><!-- end .shell -->
+
+<!-- ════════════════════════
+     NEW DELIVERY MODAL
+════════════════════════ -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title">New Delivery</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-row">
+      <label class="form-lbl">Ticket ID <span style="color:var(--red)">*</span></label>
+      <input class="form-input" placeholder="e.g. PROJ-2341" id="ticketInput"/>
+    </div>
+    <div class="form-row">
+      <label class="form-lbl">Pipeline <span style="color:var(--red)">*</span></label>
+      <select class="form-select">
+        <option>SDLC Delivery</option>
+        <option>RRA Assessment</option>
+        <option>QA Automation</option>
+        <option>Security Remediation</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label class="form-lbl">Repository</label>
+      <input class="form-input" placeholder="github.com/org/repo (optional — auto-detected from ticket)"/>
+    </div>
+    <div class="form-row">
+      <label class="form-lbl">Autonomy Level</label>
+      <div class="auto-chips">
+        <div class="auto-chip" onclick="selChip(this)">Guided</div>
+        <div class="auto-chip sel" onclick="selChip(this)">Supervised</div>
+        <div class="auto-chip" onclick="selChip(this)">Autonomous</div>
+      </div>
+      <div style="font-size:10px;color:var(--t4);margin-top:6px">Supervised — Nexus asks before creating PR</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-g" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-p" onclick="closeModal();go('live',document.querySelectorAll('.sb-item')[1])">Start Delivery →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function go(name, navEl) {
+  document.querySelectorAll('.scr,.scr-pipeline').forEach(s => {
+    s.classList.remove('on');
+    if(s.classList.contains('scr-pipeline')) s.style.display='none';
+  });
+  document.querySelectorAll('.sb-item').forEach(n => n.classList.remove('on'));
+  const target = document.getElementById('scr-'+name);
+  if(target) {
+    if(target.classList.contains('scr-pipeline')){
+      target.style.display='flex';
+      target.classList.add('on');
+    } else {
+      target.classList.add('on');
+    }
+  }
+  if(navEl) navEl.classList.add('on');
+}
+
+function openModal(){ document.getElementById('modalBg').classList.add('show'); setTimeout(()=>document.getElementById('ticketInput').focus(),100); }
+function closeModal(){ document.getElementById('modalBg').classList.remove('show'); }
+
+function showPanel(){ document.getElementById('delPanel').classList.add('show'); }
+function showBBPanel(){ document.getElementById('bbPanel').classList.add('show'); document.querySelectorAll('.bb-card').forEach(c=>c.classList.remove('sel')); event.currentTarget.classList.add('sel'); }
+
+function selChip(el){
+  document.querySelectorAll('.auto-chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  const hints={'Guided':'Guided — Nexus asks before coding and before PR','Supervised':'Supervised — Nexus asks before creating PR','Autonomous':'Autonomous — Nexus delivers ticket to PR without interruption'};
+  document.querySelector('.auto-chips').nextElementSibling.textContent=hints[el.textContent];
+}
+
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+// init pipeline screen display fix
+document.getElementById('scr-pipeline').style.display='none';
+
+// Marketplace panel controls
+function go(name, navEl) {
+  document.querySelectorAll('.scr,.scr-pipeline').forEach(s => {
+    s.classList.remove('on');
+    if(s.classList.contains('scr-pipeline')) s.style.display='none';
+  });
+  document.querySelectorAll('.sb-item').forEach(n => n.classList.remove('on'));
+  const target = document.getElementById('scr-'+name);
+  if(target) {
+    if(target.classList.contains('scr-pipeline')){
+      target.style.display='flex';
+      target.classList.add('on');
+    } else {
+      target.classList.add('on');
+    }
+  }
+  if(navEl) navEl.classList.add('on');
+  // Update sidebar active state
+  document.querySelectorAll('.sb-item').forEach(item => {
+    if((name==='blocks' && item.textContent.includes('Block Registry')) ||
+       (name==='pipeline' && item.textContent.includes('Pipeline Creator')))
+      item.classList.add('on');
+  });
+}
+
+function showImport() {
+  document.getElementById('detail-panel').style.display='none';
+  document.getElementById('import-panel').style.display='flex';
+}
+function hideImport() {
+  document.getElementById('import-panel').style.display='none';
+  document.getElementById('detail-panel').style.display='flex';
+}
+
+// Init
+document.getElementById('scr-pipeline').style.display='none';
+document.querySelectorAll('.sb-item')[3].classList.add('on');
+</script>
+</body>
+</html>
