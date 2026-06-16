@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard'
 import Deliveries from './pages/Deliveries'
 import DeliveryLiveView from './pages/DeliveryLiveView'
 import PipelineCreator from './pages/PipelineCreator'
+import Pipelines from './pages/Pipelines'
 import BuildingBlocks from './pages/BuildingBlocks'
 import About from './pages/About'
 
@@ -21,7 +22,9 @@ export default function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/deliveries" element={<Deliveries />} />
             <Route path="/deliveries/:id" element={<DeliveryLiveView />} />
+            <Route path="/pipelines" element={<Pipelines />} />
             <Route path="/pipelines/new" element={<PipelineCreator />} />
+            <Route path="/pipelines/:id/edit" element={<PipelineCreator />} />
             <Route path="/blocks" element={<BuildingBlocks />} />
             <Route path="/about" element={<About />} />
           </Routes>

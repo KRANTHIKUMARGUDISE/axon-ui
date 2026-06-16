@@ -1,13 +1,20 @@
 import { NavLink } from 'react-router-dom'
-import { LayoutGrid, Play, GitBranch, Box, Info } from 'lucide-react'
+import { LayoutGrid, Play, GitBranch, Box, Info, Workflow } from 'lucide-react'
 import axonIcon from '../../assets/axon-icon.png'
 import axonTitle from '../../assets/axon-title.png'
 
-const navItems = [
+const workspaceItems = [
   { to: '/', icon: LayoutGrid, label: 'Dashboard', end: true },
   { to: '/deliveries', icon: Play, label: 'Deliveries' },
+]
+
+const designItems = [
+  { to: '/pipelines', icon: Workflow, label: 'Pipelines' },
   { to: '/pipelines/new', icon: GitBranch, label: 'Pipeline Creator' },
   { to: '/blocks', icon: Box, label: 'Building Blocks' },
+]
+
+const systemItems = [
   { to: '/about', icon: Info, label: 'About' },
 ]
 
@@ -47,7 +54,7 @@ export function Sidebar() {
           Workspace
         </span>
 
-        {navItems.slice(0, 2).map(({ to, icon: Icon, label, end }) => (
+        {workspaceItems.map(({ to, icon: Icon, label, end }) => (
           <NavLink
             key={to}
             to={to}
@@ -76,10 +83,11 @@ export function Sidebar() {
           Design
         </span>
 
-        {navItems.slice(2, 4).map(({ to, icon: Icon, label }) => (
+        {designItems.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}
+            end={to === '/pipelines'}
             className={({ isActive }) =>
               [
                 'flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12.5px] border transition-all duration-[130ms] cursor-pointer select-none',
@@ -104,7 +112,7 @@ export function Sidebar() {
           System
         </span>
 
-        {navItems.slice(4).map(({ to, icon: Icon, label }) => (
+        {systemItems.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}

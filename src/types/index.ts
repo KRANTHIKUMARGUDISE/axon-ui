@@ -13,7 +13,8 @@ export interface PipelineEdge {
   id: string
   sourceNodeId: string
   targetNodeId: string
-  condition?: BranchCondition
+  isDefault?: boolean
+  condition?: BranchCondition | null
 }
 
 export interface PipelineNode {
@@ -24,7 +25,9 @@ export interface PipelineNode {
   label: string
   positionX: number
   positionY: number
+  position: { x: number; y: number }
   config: Record<string, unknown>
+  timeoutSeconds?: number
 }
 
 export interface Pipeline {
@@ -35,6 +38,10 @@ export interface Pipeline {
   edges: PipelineEdge[]
   createdAt: string
   updatedAt: string
+  tags?: string[]
+  isActive?: boolean
+  versionLabel?: string
+  createdBy?: string
 }
 
 export interface StepAgentOutput {

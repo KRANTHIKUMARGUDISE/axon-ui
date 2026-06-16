@@ -1,6 +1,6 @@
 import '@xyflow/react/dist/style.css'
-import { useState, useCallback, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState, useCallback, useMemo, useEffect } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import {
   ReactFlow, ReactFlowProvider, Background, Controls, MiniMap,
   useNodesState, useEdgesState, useReactFlow, addEdge, reconnectEdge,
@@ -8,7 +8,7 @@ import {
   type OnNodesDelete, type OnEdgesDelete,
 } from '@xyflow/react'
 import { toast } from 'sonner'
-import { mockBlocks } from '../services/mockData'
+import { mockBlocks, mockPipelines } from '../services/mockData'
 import type { BlockType, Pipeline, PipelineNode, PipelineEdge, ValidationResult } from '../types'
 import Palette from '../components/pipeline/Palette'
 import DecisionNode from '../components/pipeline/nodes/DecisionNode'
@@ -135,10 +135,48 @@ function FlowCanvas({
 
 export default function PipelineCreator() {
   const navigate = useNavigate()
+  const { id } = useParams<{ id: string }>()
+  const isEditMode = Boolean(id)
   const [pipelineName, setPipelineName] = useState('Untitled Pipeline')
   const [pipelineDescription, setPipelineDescription] = useState('')
   const [nodes, setNodes, onNodesChange] = useNodesState<Node>([])
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([])
+
+  useEffect(() => {
+    if (!id) return
+    const existing = mockPipelines.find(p => p.id === id)
+    if (!existing) return
+
+    setPipelineName(existing.name)
+    setPipelineDescription(existing.description ?? '')
+
+    const rfNodes = existing.nodes.map(n => ({
+      id: n.id,
+      type: n.type.toLowerCase() === 'io' ? 'ionode' : `${n.type.toLowerCase()}Node`,
+      position: n.position,
+      data: {
+        label: n.name,
+        blockId: n.blockId,
+        nodeType: n.type,
+        config: n.config,
+        timeoutSeconds: n.timeoutSeconds ?? 120,
+      },
+    }))
+
+    const rfEdges = existing.edges.map(e => ({
+      id: e.id,
+      source: e.sourceNodeId,
+      target: e.targetNodeId,
+      type: 'conditionalEdge',
+      data: {
+        isDefault: e.isDefault ?? false,
+        condition: e.condition ?? null,
+      },
+    }))
+
+    setNodes(rfNodes)
+    setEdges(rfEdges)
+  }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null)
 
   const validationResult = useMemo(() => validate(nodes, edges), [nodes, edges])
@@ -281,7 +319,7 @@ export default function PipelineCreator() {
       <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: '#0f1117' }}>
         {/* Top bar */}
         <div style={{
-          height: 50, flexShrink: 0,
+          height: isEditMode ? 64 : 50, flexShrink: 0,
           display: 'flex', alignItems: 'center', gap: 10,
           padding: '0 16px',
           background: '#111827',
@@ -295,6 +333,11 @@ export default function PipelineCreator() {
           </button>
 
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
+            {isEditMode && (
+              <div style={{ fontSize: 10, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, marginBottom: 1 }}>
+                Edit Pipeline
+              </div>
+            )}
             <input
               value={pipelineName}
               onChange={e => setPipelineName(e.target.value)}
